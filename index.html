@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>Module 7: SEBI (SBEB &amp; SE) Regulations, 2021 — Deep Master App</title>
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-header: rgba(11, 17, 32, 0.96);
+      --bg-card: #111827;
+      --bg-card-elevated: #1e293b;
+      --bg-input: #172033;
+      --border-subtle: #1e293b;
+      --border-strong: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.14);
+      --accent-border: rgba(56, 189, 248, 0.35);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.15);
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.15);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.15);
+      --purple: #a78bfa;
+      --purple-bg: rgba(167, 139, 250, 0.14);
+      --teal: #2dd4bf;
+      --teal-bg: rgba(45, 212, 191, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 84px 0;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Glassmorphic Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 14px;
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .module-kicker {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    h1 {
+      margin: 2px 0 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .subtitle {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .stats-pill {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stats-pill .studied-count {
+      color: var(--green);
+    }
+
+    .stats-pill .star-count {
+      color: var(--amber);
+    }
+
+    .header-progress-wrap {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-progress-track {
+      flex: 1;
+      height: 5px;
+      background: var(--bg-card-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .header-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.25s ease;
+    }
+
+    .header-progress-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Search & Filter Controls */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 9px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      min-width: 0;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .chapter-select {
+      flex: 0 1 265px;
+      min-width: 170px;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .chapter-select:focus {
+      border-color: var(--accent);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      background: var(--bg-card-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #04131f;
+      border-color: var(--accent);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1040px;
+      margin: 14px auto 0;
+      padding: 0 12px;
+    }
+
+    .result-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 0 2px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Study Cards */
+    .study-card {
+      background: rgba(17, 24, 39, 0.94);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+      transition: border-color 0.15s ease;
+    }
+
+    .study-card.is-starred {
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+
+    .study-card.is-mastered {
+      border-left: 3px solid var(--green);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .reg-badge {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-glow);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .chapter-badge {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--purple-bg);
+      color: var(--purple);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+    }
+
+    .mastered-badge {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.38;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+
+    .star-btn,
+    .master-btn {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .star-btn {
+      font-size: 1.05rem;
+    }
+
+    .star-btn.starred {
+      color: var(--amber);
+      border-color: var(--amber);
+      background: var(--amber-bg);
+    }
+
+    .master-btn.mastered {
+      color: var(--green);
+      border-color: var(--green);
+      background: var(--green-bg);
+    }
+
+    .statutory-text {
+      margin: 10px 0 0;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+    }
+
+    .collapsible-body {
+      margin-top: 10px;
+    }
+
+    .collapsible-body.collapsed {
+      display: none;
+    }
+
+    .toggle-details-btn {
+      margin-top: 10px;
+      background: var(--bg-card-elevated);
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .section-label {
+      margin: 12px 0 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .detail-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .detail-list li {
+      margin-bottom: 6px;
+    }
+
+    .detail-list li strong {
+      color: var(--text-primary);
+    }
+
+    /* Easy Hinglish Example Box */
+    .hinglish-box {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--teal-bg);
+      border: 1px solid rgba(45, 212, 191, 0.32);
+      border-left: 3.5px solid var(--teal);
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      line-height: 1.62;
+    }
+
+    .hinglish-box-title {
+      font-size: 0.77rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+
+    .cs-trap-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-card-elevated);
+      border-left: 3px solid var(--amber);
+      font-size: 0.83rem;
+      color: #e2e8f0;
+    }
+
+    .cs-trap-box strong {
+      color: var(--amber);
+    }
+
+    /* Flashcards Mode */
+    .slide-shell {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 16px;
+      min-height: 390px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slide-top-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .slide-progress-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-card-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .slide-progress-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .flashcard-recall-mask {
+      margin-top: 14px;
+      padding: 20px 14px;
+      border-radius: 12px;
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-card-elevated);
+      text-align: center;
+    }
+
+    .reveal-btn {
+      background: var(--amber);
+      color: #111827;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .slide-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .slide-nav-btn {
+      flex: 1;
+      background: var(--bg-card-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .slide-nav-btn.primary {
+      background: var(--accent);
+      color: #04131f;
+      border-color: var(--accent);
+    }
+
+    .slide-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .slide-counter {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Compliance Matrix Tables */
+    .matrix-section-title {
+      margin: 18px 0 8px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .matrix-section-title:first-child {
+      margin-top: 2px;
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      min-width: 720px;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-card-elevated);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td strong {
+      color: var(--text-primary);
+    }
+
+    /* Scenario Quiz */
+    .quiz-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .reset-btn {
+      background: var(--bg-card-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .reset-btn.danger:hover {
+      border-color: var(--red);
+      color: #fecaca;
+    }
+
+    .scenario-box {
+      margin: 8px 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-card-elevated);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .quiz-question {
+      margin: 10px 0 8px;
+      font-size: 0.93rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .option-btn.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: #dcfce7;
+      font-weight: 700;
+    }
+
+    .option-btn.wrong {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: #fee2e2;
+    }
+
+    .explanation-box {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--bg-card-elevated);
+      border-left: 3px solid var(--accent);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 32px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 0.95rem; }
+      .study-card { padding: 13px; }
+      .card-title { font-size: 0.94rem; }
+      .stats-pill { font-size: 0.71rem; padding: 4px 10px; }
+      .chapter-select { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="title-row">
+        <div>
+          <div class="module-kicker">Module 7 • CS Professional Mastery • Securities Law</div>
+          <h1>Module 7: SEBI (SBEB &amp; SE) Regulations, 2021 — Deep Master App</h1>
+          <div class="subtitle">Chapters I–V &amp; Schedules (ESOS, ESPS, SAR, GEBS, RBS &amp; Sweat Equity) + Easy Hinglish Examples</div>
+        </div>
+        <div class="stats-pill" id="statsPill">
+          <span>14 Cards</span>
+          <span>•</span>
+          <span class="star-count">★ 0 Starred</span>
+          <span>•</span>
+          <span class="studied-count">✓ 0 Read</span>
+          <span>•</span>
+          <span>Quiz 0/15</span>
+        </div>
+      </div>
+
+      <div class="header-progress-wrap">
+        <div class="header-progress-track">
+          <div class="header-progress-fill" id="headerProgressFill" style="width: 0%"></div>
+        </div>
+        <div class="header-progress-label" id="headerProgressLabel">0% Read</div>
+      </div>
+
+      <div class="filter-row">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search ESOS, ESPS, SAR, GEBS, RBS, 2% annual cap, 5% ceiling, 1-yr vesting, Sweat Equity 15%/25%/50%, 3-yr lock-in..."
+          aria-label="Search SBEB and Sweat Equity regulations, limits, and Hinglish examples"
+        />
+        <select id="chapterSelect" class="chapter-select" aria-label="Filter by Chapter">
+          <option value="ALL">All Chapters I–V &amp; Schedules (14 Cards)</option>
+          <option value="CH_I">Chapter I: Applicability &amp; Definitions (Reg. 1–2)</option>
+          <option value="CH_II">Chapter II: Routes, Caps, Governance &amp; Audit (Reg. 3–15)</option>
+          <option value="CH_III">Chapter III: ESOS, ESPS, SAR, GEBS &amp; RBS (Reg. 16–29)</option>
+          <option value="CH_IV">Chapter IV: Sweat Equity Shares (Reg. 30–41)</option>
+          <option value="CH_V">Chapter V &amp; Schedule I: Relaxations &amp; Disclosures (Reg. 42–46)</option>
+        </select>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Study Views">
+        <button type="button" class="tab-btn active" data-tab="CARDS">📚 Study Cards</button>
+        <button type="button" class="tab-btn" data-tab="STARRED">★ Starred Revision</button>
+        <button type="button" class="tab-btn" data-tab="SLIDES">🗂️ Flashcards</button>
+        <button type="button" class="tab-btn" data-tab="MATRIX">📊 Matrices &amp; Timelines</button>
+        <button type="button" class="tab-btn" data-tab="QUIZ">🎯 Scenario MCQs</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="appMain"></main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "sebi_sbeb_master_v1";
+
+      const defaultState = {
+        starred: [],
+        studied: [],
+        collapsed: [],
+        quizAnswers: {},
+        quizScore: 0,
+        slideIndex: 0,
+        slideRevealed: false,
+        shuffledOrder: null,
+        flashcardMastered: []
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...defaultState };
+          const parsed = JSON.parse(raw);
+          return {
+            starred: Array.isArray(parsed.starred) ? parsed.starred : [],
+            studied: Array.isArray(parsed.studied) ? parsed.studied : [],
+            collapsed: Array.isArray(parsed.collapsed) ? parsed.collapsed : [],
+            quizAnswers: parsed.quizAnswers && typeof parsed.quizAnswers === "object" ? parsed.quizAnswers : {},
+            quizScore: typeof parsed.quizScore === "number" ? parsed.quizScore : 0,
+            slideIndex: typeof parsed.slideIndex === "number" ? parsed.slideIndex : 0,
+            slideRevealed: Boolean(parsed.slideRevealed),
+            shuffledOrder: Array.isArray(parsed.shuffledOrder) ? parsed.shuffledOrder : null,
+            flashcardMastered: Array.isArray(parsed.flashcardMastered) ? parsed.flashcardMastered : []
+          };
+        } catch (e) {
+          return { ...defaultState };
+        }
+      }
+
+      let state = loadState();
+      let activeTab = "CARDS";
+      let activeChapter = "ALL";
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage errors in sandboxed iframes
+        }
+        updateHeaderStats();
+      }
+
+      /* =========================================================================
+         14 COMPREHENSIVE STUDY CARDS (CHAPTERS I–V + SCHEDULE I)
+         WITH SUPER-SIMPLE EVERYDAY HINGLISH EXAMPLES
+         ========================================================================= */
+      const cardsData = [
+        {
+          id: "sbeb-ch1-scope-employee-def",
+          chapter: "CH_I",
+          regBadge: "Regulation 1 & 2(1)(i)",
+          chapterTag: "Chapter I • Applicability & Definition of 'Employee'",
+          title: "Applicability [Reg. 1] & Who is an 'Employee' (Exclusions, >10% Director Bar & 10-Year Startup Carve-out)",
+          statutoryText:
+            "SEBI (Share Based Employee Benefits and Sweat Equity) Regulations, 2021 apply to any company whose equity shares are listed on a recognized stock exchange in India, and cover 5 employee benefit schemes (ESOS, ESPS, SAR, GEBS, RBS) as well as issue of Sweat Equity Shares.",
+          bullets: [
+            "<strong>Who is INCLUDED in 'Employee' [Reg. 2(1)(i)]:</strong> (i) An employee as designated by the company, who is <strong>exclusively working in India or outside India</strong> (note: the 2021 Regulations removed the older 'permanent' restriction so contractual/deputed employees exclusively working for the company can also be covered if designated); (ii) A <strong>Director</strong> of the company, whether a whole-time director or not (including non-executive directors), <strong>EXCLUDING an Independent Director</strong>; and (iii) An employee as defined in sub-clauses (i) or (ii) of a <strong>group company including subsidiary or its associate company, in India or outside India, or of a holding company</strong> of the company.",
+            "<strong>Who is STRICTLY EXCLUDED [Proviso to Reg. 2(1)(i)]:</strong> (a) An employee who is a <strong>Promoter</strong> or a person belonging to the <strong>Promoter Group</strong>; and (b) A <strong>Director</strong> who either himself or through his relative or through any body corporate, directly or indirectly, holds <strong>more than 10% (>10%)</strong> of the outstanding equity shares of the company.",
+            "<strong>DPIIT Startup Exemption (Up to 10 Years):</strong> The two exclusions above (Promoters/Promoter Group and >10% Directors) shall <strong>NOT apply for a period of 10 years</strong> from the date of incorporation/registration to a <strong>Startup</strong> recognized by the Department for Promotion of Industry and Internal Trade (DPIIT).",
+            "<strong>Role of Merchant Banker [Reg. 2(1)(y)]:</strong> Every company implementing an SBEB scheme must appoint a SEBI-registered Category-I Merchant Banker for various certification and regulatory compliance functions."
+          ],
+          hinglishExample:
+            "Socho ek listed company 'TechNova Ltd.' hai. Ismein 4 log hain: (1) Priya (Bangalore office ki coder), (2) John (London subsidiary ka manager), (3) Mr. Verma (Independent Director), aur (4) Mr. Kapoor (Director jinke paas company ke 14% shares hain). SEBI kehti hai—Priya aur John ko ESOP mil sakta hai! Lekin Mr. Verma (Independent Director) ko kabhi ESOP nahi mil sakta taaki unki independence kharab na ho, aur Mr. Kapoor (>10% shareholder director) ko bhi ESOP nahi milega! Haan, agar TechNova ek DPIIT-registered Startup hoti (incorporation ke 10 saal ke andar), toh founder-promoters aur >10% directors ko bhi ESOP mil sakta tha!",
+          csTrap:
+            "Exam Favourite: Independent Directors are ALWAYS excluded from SBEB schemes (even in a DPIIT Startup)! The 10-year DPIIT Startup exemption applies ONLY to Promoters/Promoter Group and Directors holding >10% equity."
+        },
+        {
+          id: "sbeb-ch1-lifecycle-terms",
+          chapter: "CH_I",
+          regBadge: "Regulation 2(1)",
+          chapterTag: "Chapter I • Grant, Vesting, Exercise, Relevant Date & Secondary Acquisition",
+          title: "Core Lifecycle Definitions: Grant, Vesting, Exercise Period, Appreciation, Relevant Date & Trust",
+          statutoryText:
+            "Mastering the exact statutory definitions in Regulation 2(1) prevents confusion between the date an option is promised (Grant), the date the employee earns the right (Vesting), and the date shares are actually bought (Exercise).",
+          bullets: [
+            "<strong>Grant [Reg. 2(1)(p)]:</strong> The process by which the company issues options, SARs, shares, or any other benefits under any of the schemes to eligible employees.",
+            "<strong>Vesting & Vesting Period [Reg. 2(1)(uu)-(vv)]:</strong> 'Vesting' is the process by which the employee becomes entitled to receive the benefit of a grant made to him. 'Vesting Period' is the period during which the vesting takes place (minimum statutory vesting period is <strong>1 year</strong> for ESOS/SAR).",
+            "<strong>Exercise & Exercise Period [Reg. 2(1)(k)-(l)]:</strong> 'Exercise' means making an application by an employee to the company/trust for issue of shares or appreciation in cash against vested options/SARs. 'Exercise Period' is the time period after vesting within which an employee should exercise his right.",
+            "<strong>Appreciation [Reg. 2(1)(b)]:</strong> The difference between the market price of the share of a company on the date of exercise of SAR (or vesting of SAR, as specified) and the SAR price (base/grant price).",
+            "<strong>Relevant Date [Reg. 2(1)(jj)]:</strong> (i) In the case of <strong>Grant</strong>, the date of the meeting of the Compensation Committee on which the grant is made; (ii) In the case of <strong>Exercise</strong>, the date on which the notice of exercise is given to the company or to the trust by the employee.",
+            "<strong>Secondary Acquisition [Reg. 2(1)(ll)]:</strong> Acquisition of existing shares of the company by the Trust on the platform of a recognized stock exchange for cash consideration (instead of the company issuing fresh shares)."
+          ],
+          hinglishExample:
+            "ESOP ko ek mango tree ki tarah samjho: (1) 'Grant Date' = Aaj company ne tumhe ek aam ka beej diya aur kaha ki ₹100 mein share lene ka haq milega; (2) 'Vesting Period (min 1 year)' = 1 saal tak tumhe company mein kaam karke us ped ko paani dena hoga; (3) 'Vesting Date' = 1 saal baad aam pak gaye—ab tumhara haq pakka ('Vested') ho gaya; (4) 'Exercise' = Ab market mein share ₹500 ka hai, aur tum ₹100 dekar apna share le lete ho! Aur agar company naye shares chhapne ke bajay market se purane shares kharid kar Trust ke through deti hai, toh use 'Secondary Acquisition' kehte hain.",
+          csTrap:
+            "Watch the 'Relevant Date' distinction: For GRANT, Relevant Date = Compensation Committee meeting date approving the grant; for EXERCISE, Relevant Date = date employee submits the exercise notice!"
+        },
+        {
+          id: "sbeb-ch2-routes-trust-governance",
+          chapter: "CH_II",
+          regBadge: "Regulation 3(1) to 3(9)",
+          chapterTag: "Chapter II • Implementation Routes (Direct vs. Trust) & Trustee Rules",
+          title: "Direct Route vs. Trust Route [Reg. 3]: Irrevocable Trust, Single Trust & Trustee Disqualifications",
+          statutoryText:
+            "A listed company may implement SBEB schemes either directly (by issuing fresh shares) OR through an irrevocable Employee Welfare Trust—subject to strict trust governance, independent trusteeship, and voting bans.",
+          bullets: [
+            "<strong>Direct Route vs. Trust Route [Reg. 3(1)]:</strong> Where a scheme involves <strong>Secondary Acquisition</strong> (buying shares from stock market) OR <strong>Gift of shares</strong> OR a <strong>GEBS / RBS scheme</strong>, it MUST be implemented through an <strong>irrevocable Trust</strong>. Fresh issue schemes (ESOS/ESPS/SAR) may use either Direct Route or Trust Route.",
+            "<strong>Single Trust for Multiple Schemes [Reg. 3(2)]:</strong> A company may implement several schemes through a <strong>single Trust</strong>, PROVIDED the Trust keeps and maintains <strong>proper books of account, records, and documents for each scheme separately</strong> so there is zero commingling of funds/shares.",
+            "<strong>Who CANNOT be Appointed as a Trustee [Reg. 3(4)]:</strong> A person shall NOT be appointed as a trustee of the Trust if such person: (a) is a <strong>Director, Key Managerial Personnel (KMP), or Promoter</strong> of the company or its holding, subsidiary, or associate company, or any relative of such director, KMP, or promoter; OR (b) beneficially holds <strong>10% or more (≥10%)</strong> of the paid-up share capital of the company. (If a corporate trustee is appointed, it must be an entity registered with SEBI or regulated by RBI/IRDAI/PFRDA).",
+            "<strong>No Voting Rights for Trust [Reg. 3(5)]:</strong> The trustees of the Trust shall <strong>NOT vote</strong> in respect of the shares held by such Trust (so promoters cannot misuse trust shares to influence shareholder resolutions!).",
+            "<strong>Strict Utilization & Trust Deed Filing [Reg. 3(3) & 3(8)]:</strong> The Trust Deed must be filed with the recognized stock exchange(s) where shares are listed, and the Trust shall not deal in derivatives and shall undertake only delivery-based transactions."
+          ],
+          hinglishExample:
+            "Maan lo company ne employees ke welfare ke liye ek Trust banaya aur Trust ke paas company ke 4% shares rakhe hain. Ab company ke MD ya Promoter bolte hain—'Chalo hum hi Trust ke Trustee ban jaate hain aur AGM mein Trust ke 4% votes apni taraf daal denge!' SEBI kehti hai—'Bilkul nahi! Na koi Director, na KMP, na Promoter, aur na hi ≥10% shareholder Trustee ban sakta hai [Reg. 3(4)]! Aur Trust ke paas jo shares hain, un par koi voting right hi nahi hoga [Reg. 3(5)]—Trust sirf ek neutral caretaker hai!'",
+          csTrap:
+            "Spot the subtle percentage difference: Under Reg. 2(1)(i), a Director holding MORE than 10% (>10%) cannot get ESOPs; under Reg. 3(4), a person holding 10% OR MORE (≥10%) cannot be appointed as a Trustee!"
+        },
+        {
+          id: "sbeb-ch2-secondary-acquisition-caps",
+          chapter: "CH_II",
+          regBadge: "Regulation 3(10) to 3(16)",
+          chapterTag: "Chapter II • Secondary Acquisition Caps (2% / 5%) & 6-Month Holding Rule",
+          title: "Secondary Acquisition Ceilings [Reg. 3(10)-(11)]: 2% Annual Cap, 5% Overall Cap & Unappropriated Inventory",
+          statutoryText:
+            "To prevent companies from manipulating their own stock price on the exchange under the guise of employee trusts, Regulation 3 imposes tight annual and cumulative caps on Secondary Acquisition, a 6-month minimum holding rule, and strict inventory timelines.",
+          bullets: [
+            "<strong>Annual Cap on Secondary Acquisition [Reg. 3(10)]:</strong> Secondary acquisition in a financial year by the Trust shall NOT exceed <strong>2% of the paid-up equity capital</strong> of the company as at the end of the previous financial year.",
+            "<strong>Overall Cumulative Ceilings Across All Schemes [Reg. 3(11)]:</strong> The total number of shares under secondary acquisition held by the Trust at any point of time shall NEVER exceed: (a) <strong>5%</strong> of the paid-up equity capital for schemes under Part A (ESOS), Part B (ESPS), and Part C (SAR); (b) <strong>2%</strong> of the paid-up equity capital for schemes under Part D (GEBS) and Part E (RBS); and (c) <strong>5% AGGREGATE CEILING</strong> across ALL schemes put together (as at the end of the financial year immediately prior to the year in which shareholders' approval is obtained).",
+            "<strong>Minimum 6-Month Holding Period by Trust [Reg. 3(14)]:</strong> The Trust is required to hold the shares acquired through secondary acquisition for a <strong>minimum period of 6 months</strong> before selling/offloading them in the secondary market—EXCEPT where shares are tendered in an Open Offer (SAST), Delisting Offer, Buy-Back, Scheme of Arrangement, or transferred to employees upon exercise.",
+            "<strong>Unappropriated Inventory Limit [Reg. 3(12)]:</strong> Any shares acquired by the Trust that have not been backed by grants ('unappropriated inventory') MUST be appropriated/granted to employees by the <strong>end of the subsequent financial year</strong> (extendable by at most <strong>1 additional year</strong> with specific approval of the Compensation Committee).",
+            "<strong>Loan by Company to Trust & Off-Market Prohibition [Reg. 3(13) & 3(15)]:</strong> The company may lend money to the Trust to acquire shares (subject to Companies Act Sec. 67(3) conditions); the Trust cannot execute off-market trades except for transferring shares to employees or participating in Open Offer/Buy-back/Delisting."
+          ],
+          hinglishExample:
+            "Ek company ke paas 100 Crore shares hain. Company ka Trust market se purane shares kharidna ('Secondary Acquisition') chahta hai. SEBI ne 3 tight lock lagaye hain: (1) Ek saal mein Trust market se maximum 2% (2 Crore shares) hi kharid sakta hai; (2) Kul milakar Trust ke locker mein kabhi bhi 5% se zyada shares jama nahi ho sakte (aur GEBS/RBS ke liye maximum 2%); aur (3) Market se kharidne ke baad Trust un shares ko kam se kam 6 mahine tak market mein wapas nahi bech sakta—taaki company share price upar-neeche karke trading na kare!",
+          csTrap:
+            "Memorize the Secondary Acquisition Matrix: Annual Limit = 2%; Cumulative ESOS+ESPS+SAR = 5%; Cumulative GEBS+RBS = 2%; Total Aggregate across ALL schemes = 5% (NOT 5% + 2% = 7%!)."
+        },
+        {
+          id: "sbeb-ch2-committee-sr-variation",
+          chapter: "CH_II",
+          regBadge: "Regulation 5, 6 & 7",
+          chapterTag: "Chapter II • Compensation Committee, Special Resolutions & Variation of Terms",
+          title: "Compensation Committee [Reg. 5], Mandatory Special Resolutions [Reg. 6] & Variation Rules [Reg. 7]",
+          statutoryText:
+            "No SBEB scheme can be rolled out without a Compensation Committee (with a majority of Independent Directors) and a Special Resolution of shareholders—plus separate Special Resolutions for specific high-impact actions.",
+          bullets: [
+            "<strong>Compensation Committee Composition [Reg. 5]:</strong> Constituted by the Board of Directors for administration and superintendence of the schemes. Where the company already has a <strong>Nomination and Remuneration Committee (NRC)</strong> under Reg. 19 of SEBI (LODR) Regulations, the NRC may be designated as the Compensation Committee. In all cases, it must comprise a <strong>majority of Independent Directors</strong>.",
+            "<strong>Mandatory Special Resolution & Separate SR Triggers [Reg. 6]:</strong> Every SBEB scheme requires shareholders' approval by <strong>Special Resolution (≥75% votes)</strong>. Furthermore, a <strong>SEPARATE Special Resolution</strong> must be obtained for: (a) <strong>Secondary acquisition</strong> of shares by the Trust; (b) Secondary acquisition by the Trust in case of share capital expansion (rights/bonus/preferential issue); (c) Grant of options/SARs/shares/benefits to <strong>employees of a subsidiary or holding company</strong>; and (d) Grant of options/SARs/shares/benefits to <strong>identified employees, during any 1 year, equal to or exceeding 1% (≥1%) of the issued capital</strong> (excluding outstanding warrants and conversions) of the company at the time of grant.",
+            "<strong>Variation of Terms of Scheme [Reg. 7]:</strong> A company CANNOT vary the terms of a scheme in any manner which may be <strong>detrimental/prejudicial to the interests of the employees</strong>. Any permissible variation (e.g., repricing options downwards after a market crash) requires a <strong>Special Resolution</strong> of shareholders, EXCEPT adjustments made by the Compensation Committee for corporate actions (bonus, rights issue, stock split, consolidation, merger) to ensure fair and reasonable equilibrium."
+          ],
+          hinglishExample:
+            "Maan lo company ne general ESOP scheme ke liye Special Resolution pass karwa liya. Ab company 3 kaam karna chahti hai: (1) Subsidiary company ke employees ko ESOP dena; (2) Trust ke through market se shares kharidna ('Secondary Acquisition'); aur (3) Apne star CEO ko ek hi saal mein company ke 1.5% shares ke barabar ESOP dena! SEBI kehti hai—In teeno ke liye general approval nahi chalega, teeno ke liye alag-alag ('Separate') Special Resolution pass karwana padega [Reg. 6]! Aur agar baad mein share price gir jaaye aur company exercise price ₹500 se ghata kar ₹200 karna chahe (jo employees ke fayde mein hai), toh woh bhi Special Resolution se ho sakta hai [Reg. 7]!",
+          csTrap:
+            "Watch the exact threshold for Separate SR to an identified employee: Equal to or exceeding 1% (≥1%) of issued capital (excluding outstanding warrants and conversions) during ANY ONE YEAR!"
+        },
+        {
+          id: "sbeb-ch2-nontransferability-death-listing",
+          chapter: "CH_II",
+          regBadge: "Regulation 8, 9, 10, 11, 12, 13 & 15",
+          chapterTag: "Chapter II • Non-Transferability, Death/Incapacity, Listing & Secretarial Auditor Certificate",
+          title: "Non-Transferability, Death/Permanent Incapacity, In-Principle Listing & Annual Secretarial Auditor Certificate",
+          statutoryText:
+            "Options and SARs are strictly personal rights that cannot be pledged or transferred—with compassionate immediate-vesting rules on death or permanent incapacity—backed by mandatory stock exchange listing approval and annual Secretarial Auditor certification.",
+          bullets: [
+            "<strong>Strict Non-Transferability [Reg. 9(1)-(3)]:</strong> Options, SARs, or any other benefit granted to an employee are <strong>NOT transferable</strong> to any person and <strong>CANNOT be pledged, hypothecated, mortgaged, or otherwise alienated</strong> in any manner.",
+            "<strong>Death of Employee — Immediate Vesting [Reg. 9(4)]:</strong> In the event of the <strong>death</strong> of an employee while in employment, ALL the options, SARs, or any other benefit granted to him till such date shall <strong>vest in the legal heirs or nominees</strong> of the deceased employee immediately (the 1-year minimum vesting period does NOT apply!).",
+            "<strong>Permanent Incapacity — Immediate Vesting [Reg. 9(5)]:</strong> In case an employee suffers a <strong>permanent incapacity</strong> while in employment, ALL the options, SARs, or any other benefit granted to him as on the date of permanent incapacitation shall <strong>vest in him on that very day</strong> (1-year minimum vesting period does NOT apply!).",
+            "<strong>Resignation / Termination [Reg. 9(6)]:</strong> If an employee resigns or is terminated, all options/SARs not vested as on that day expire/lapse, while vested options/SARs may be exercised within the period specified in the scheme.",
+            "<strong>Prior In-Principle Listing Approval [Reg. 10 & Reg. 12]:</strong> Before making any grant or exercising options, the company MUST obtain <strong>In-Principle Approval</strong> from the recognized stock exchanges where its shares are listed, and upon allotment, apply for final listing.",
+            "<strong>Mandatory Annual Secretarial Auditor Certificate [Reg. 13]:</strong> The Board of Directors shall at <strong>each Annual General Meeting (AGM)</strong> place before the shareholders a <strong>certificate from the Secretarial Auditor</strong> of the company confirming that the scheme(s) has been implemented in accordance with these Regulations and in accordance with the resolution of the company in the general meeting.",
+            "<strong>Accounting Policies & Pricing Freedom [Reg. 15 & Reg. 16]:</strong> Company must follow ICAI / Ind-AS accounting standards (fair value expensing) and is free to determine the exercise price subject to conformity with accounting policies."
+          ],
+          hinglishExample:
+            "Socho Rohan ko 1,000 ESOPs mile jinka 1 saal ka vesting period chal raha tha. 4 mahine baad Rohan bank ke paas jaakar bolta hai—'Mere 1,000 ESOPs girvi rakh kar mujhe loan de do!' Bank mana kar dega kyunki ESOPs kabhi pledge ya transfer nahi ho sakte [Reg. 9(2)]! Ab maan lo 6 mahine baad kisi durghatna mein Rohan ki death ho jaati hai ya permanent incapacity ho jaati hai—toh kya 1 saal poora na hone ki wajah se ESOPs doob jayenge? Bilkul nahi! Reg. 9(4)-(5) ke तहत usi din saare 1,000 ESOPs turant vest ho jayenge aur Rohan ke nominee/legal heirs ko mil jayenge!",
+          csTrap:
+            "Who certifies SBEB compliance before shareholders at every AGM? Not the Statutory Auditor—it is specifically the SECRETARIAL AUDITOR under Regulation 13!"
+        },
+        {
+          id: "sbeb-ch3-esos-esps",
+          chapter: "CH_III",
+          regBadge: "Regulation 16 to 22 (Part A & Part B)",
+          chapterTag: "Chapter III • Part A: ESOS & Part B: ESPS",
+          title: "Employee Stock Option Scheme (ESOS) [Part A] vs. Employee Stock Purchase Scheme (ESPS) [Part B]",
+          statutoryText:
+            "Part A (ESOS) grants employees a future right/option to buy shares after a minimum 1-year vesting period, whereas Part B (ESPS) offers shares immediately to employees as part of a public issue or otherwise—subject to a mandatory 1-year post-allotment lock-in.",
+          bullets: [
+            "<strong>Part A — ESOS [Reg. 16–20]:</strong> (1) <strong>Pricing Freedom [Reg. 17]:</strong> Company is free to determine the exercise price (can even be at face value / steep discount to market price) subject to Ind-AS accounting standards; (2) <strong>Minimum Vesting Period [Reg. 18(1)]:</strong> There MUST be a minimum vesting period of <strong>1 year</strong> between grant of options and vesting of options (except on death or permanent incapacity); (3) <strong>Merger / Amalgamation Carry-Forward Credit [Proviso to Reg. 18(1)]:</strong> Where options are granted by a company under its ESOS in lieu of options held by a person under an ESOS in another company which has merged or amalgamated with that company, the <strong>period during which the options granted by the transferor company were held by him shall be adjusted against the minimum vesting period of 1 year</strong>!; (4) <strong>Lock-In Freedom [Reg. 18(2)]:</strong> Company has freedom to specify lock-in period (if any) for shares issued pursuant to exercise of options—there is NO mandatory statutory lock-in after ESOS exercise; (5) <strong>No Shareholder Rights Before Allotment [Reg. 19]:</strong> Employee has NO right to receive any dividend or to vote or enjoy benefits of a shareholder until shares are actually allotted upon exercise.",
+            "<strong>Part B — ESPS [Reg. 21–22]:</strong> (1) <strong>Immediate Share Offer [Reg. 21]:</strong> Company offers equity shares directly to employees (either as part of a public issue or separately); (2) <strong>Mandatory 1-Year Lock-In [Reg. 22(2)]:</strong> Shares issued under an ESPS MUST be locked in for a <strong>minimum period of 1 year from the date of allotment</strong>! (Exceptions: (a) If ESPS is part of a public issue and shares are issued to employees at the same price as in the public issue, NO lock-in applies; (b) Lock-in does not apply on death or permanent incapacity of the employee)."
+          ],
+          hinglishExample:
+            "ESOS aur ESPS ka seedha farq samjho: (1) ESOS mein pehle 1 saal ka 'intezaar' (Minimum 1-Year Vesting Period) hota hai, aur 1 saal baad jab tum share kharidte ho toh us par koi mandatory lock-in nahi hota—tum agle hi din market mein bech sakte ho! (2) ESPS mein koi intezaar nahi hota—company aaj hi tumhe share allot kar deti hai, lekin allotment ke baad kam se kam 1 saal tak tum woh share bech nahi sakte ('Minimum 1-Year Lock-in')! Ek aur mast point: Agar Company A mein tumhare paas 8 mahine se ESOPs the aur Company A merge hokar Company B ban gayi, toh Company B mein naye ESOPs par sirf 4 mahine aur rukna padega (8 + 4 = 12 months)!",
+          csTrap:
+            "Classic Trap: ESOS has a minimum 1-year VESTING period (and NO mandatory post-exercise lock-in); ESPS has NO vesting period, but has a mandatory 1-year LOCK-IN from the date of allotment!"
+        },
+        {
+          id: "sbeb-ch3-sar-gebs-rbs",
+          chapter: "CH_III",
+          regBadge: "Regulation 23 to 29 (Part C, D & E)",
+          chapterTag: "Chapter III • Part C: SAR, Part D: GEBS & Part E: RBS",
+          title: "Stock Appreciation Rights (SAR) [Part C], General Employee Benefits (GEBS) [Part D] & Retirement Benefit Scheme (RBS) [Part E]",
+          statutoryText:
+            "Besides ESOS and ESPS, Chapter III regulates Stock Appreciation Rights (cash-settled or equity-settled upside) and welfare/retirement trusts (GEBS & RBS), capping company share investments inside GEBS/RBS trusts at 10% of total scheme assets.",
+          bullets: [
+            "<strong>Part C — Stock Appreciation Rights Scheme (SAR) [Reg. 23–25]:</strong> (1) Gives employees the right to receive <strong>Appreciation</strong> (increase in market price of shares above the pre-determined SAR Base Price) either in <strong>CASH (Cash-Settled SAR)</strong> or in <strong>EQUITY SHARES (Equity-Settled SAR)</strong>; (2) <strong>Minimum Vesting Period [Reg. 24]:</strong> Mandatory minimum vesting period of <strong>1 year</strong> (except on death or permanent incapacity); (3) <strong>No Dilution in Cash-Settled SAR:</strong> When settled in cash, no new shares are issued, so existing shareholders' equity is not diluted; (4) <strong>No Dividend/Voting Rights [Reg. 25]:</strong> Employee has no right to receive dividend or vote until shares (if equity-settled) are issued.",
+            "<strong>Part D — General Employee Benefits Scheme (GEBS) [Reg. 26–27]:</strong> (1) Any scheme framed for general welfare of employees—including <strong>healthcare, hospital care, sickness, accident, disability, death, scholarship funds, or other welfare benefits</strong>; (2) <strong>Mandatory Trust Route [Reg. 26(2)]:</strong> MUST be implemented through an irrevocable Trust; (3) <strong>10% Asset Ceiling on Company Shares [Reg. 27]:</strong> At no point in time shall the shares of the company (or its listed holding company) held by the Trust under GEBS exceed <strong>10% of the book value or market value or fair value of the total assets of the scheme</strong>, whichever is lower (as appearing in the latest balance sheet).",
+            "<strong>Part E — Retirement Benefit Scheme (RBS) [Reg. 28–29]:</strong> (1) Any scheme framed to provide <strong>retirement benefits</strong> to employees (subject to compliance with existing laws such as Provident Fund / Gratuity / Pension norms); (2) <strong>Mandatory Trust Route & Same 10% Asset Ceiling [Reg. 29]:</strong> Shares of the company (or listed holding company) held by the RBS Trust shall NOT exceed <strong>10% of the book value / market value / fair value of total assets</strong> of the scheme, whichever is lower."
+          ],
+          hinglishExample:
+            "Teenon ko aasaan bhasha mein dekho: (1) SAR = Employee ko share kharidne ke liye apni jeb se paise nahi dene padte! Agar aaj share ₹100 ka hai aur 1 saal baad ₹160 ka ho gaya, toh ₹60 ka jo profit ('Appreciation') hua, company seedha ₹60 cash (ya ₹60 ke shares) employee ko de degi! (2) GEBS = Employees ke medical, accident, ya bachhon ki scholarship ke liye banaya gaya Welfare Trust; (3) RBS = Employees ke retirement ke baad pension/welfare ke liye banaya gaya Trust. Dono (GEBS aur RBS) ke Trust apne total paise/assets ka maximum 10% hi apni company ke shares mein laga sakte hain—taaki agar company ka share gir jaaye toh employees ka medical ya retirement fund doob na jaaye!",
+          csTrap:
+            "Do NOT confuse the two percentages for GEBS/RBS: (1) Secondary Acquisition cap for GEBS/RBS = 2% of paid-up equity capital of the company [Reg. 3(11)]; (2) Scheme Asset cap for GEBS/RBS = 10% of total assets of the scheme [Reg. 27 & 29]!"
+        },
+        {
+          id: "sbeb-ch4-sweat-equity-eligibility",
+          chapter: "CH_IV",
+          regBadge: "Regulation 30, 31 & 32",
+          chapterTag: "Chapter IV • Sweat Equity: Definition, Promoter Rule & Quantum Limits",
+          title: "Sweat Equity Shares by Listed Companies [Reg. 30–32]: Eligibility, Promoter Postal Ballot & 15% / 25% / 50% Caps",
+          statutoryText:
+            "Chapter IV governs the issue of Sweat Equity Shares by a listed company (to be read alongside Section 54 of the Companies Act, 2013), rewarding employees and directors for know-how, intellectual property rights (IPR), or value additions.",
+          bullets: [
+            "<strong>Who is Eligible for Sweat Equity [Reg. 30 & 31]:</strong> Only an <strong>'Employee'</strong> as defined under Reg. 2(1)(i)—which includes permanent/designated employees and Directors (whether whole-time or not, EXCLUDING Independent Directors), as well as employees/directors of a subsidiary in India or outside India, or of a holding company.",
+            "<strong>Issue to Promoters — Separate Special Resolution via Postal Ballot [Reg. 32(2) & (3)]:</strong> Unlike SBEB schemes (where promoters are barred except in DPIIT startups), Sweat Equity Shares CAN be issued to a Promoter or Promoter Group—PROVIDED a <strong>SEPARATE Special Resolution</strong> is passed by shareholders through <strong>Postal Ballot and/or e-voting</strong>, and the <strong>Promoter(s) to whom such sweat equity is proposed to be issued shall NOT participate/vote</strong> in such resolution!",
+            "<strong>Annual & Overall Quantum Ceilings [Reg. 32(1)]:</strong> A listed company shall NOT issue sweat equity shares for more than: (a) <strong>15% of the existing paid-up equity share capital</strong> in a year; AND (b) An <strong>overall ceiling of 25% of the paid-up equity share capital</strong> of the company at any point of time.",
+            "<strong>Innovators Growth Platform (IGP) Higher Ceiling [Proviso to Reg. 32(1)]:</strong> For a company listed on the <strong>Innovators Growth Platform (IGP)</strong>, the annual limit remains <strong>15%</strong> in a year, while the <strong>overall ceiling is raised to 50%</strong> of the paid-up equity capital at any time, up to <strong>10 years from the date of its incorporation/registration</strong>."
+          ],
+          hinglishExample:
+            "Maan lo ek scientist/engineer ne apni mehnat ('Sweat') se ek zabardast naya AI patent ya software formula banaya aur woh company ko de diya! Company usko cash dene ke bajay free mein ya discount par jo shares deti hai, use 'Sweat Equity Shares' kehte hain. Ek saal mein company maximum 15% tak sweat equity de sakti hai, aur kul milakar (lifetime total) kabhi bhi 25% se zyada nahi ho sakti (par agar company IGP platform par listed startup hai toh 10 saal tak total limit 50% hai!). Aur agar yeh sweat equity Promoter ko deni ho, toh alag se Postal Ballot Special Resolution pass karna hoga aur Promoter khud vote nahi daal sakta!",
+          csTrap:
+            "Compare Companies Act Rule 8 vs. SEBI SBEB & SE Reg. 32: Under Companies Act (unlisted companies), annual limit is higher of 15% or ₹5 Cr; under SEBI Reg. 32 (listed companies), there is NO ₹5 Cr alternative—it is strictly 15% per year and 25% overall (50% for IGP companies up to 10 years)!"
+        },
+        {
+          id: "sbeb-ch4-sweat-equity-pricing-valuation",
+          chapter: "CH_IV",
+          regBadge: "Regulation 33, 34, 35, 36, 37 & 38",
+          chapterTag: "Chapter IV • Sweat Equity Pricing, Registered Valuer, 3-Year Lock-In & Accounting",
+          title: "Sweat Equity Pricing (ICDR Formula), Registered Valuer IPR Report, 3-Year Lock-In & Accounting Treatment",
+          statutoryText:
+            "To prevent promoters or insiders from gifting themselves cheap shares under the label of 'value addition', Regulations 33 to 38 mandate ICDR preferential issue pricing, independent Registered Valuer certification of IPR, a strict 3-year lock-in, and accounting expense discipline.",
+          bullets: [
+            "<strong>Minimum Pricing Formula [Reg. 33]:</strong> The price of sweat equity shares shall NOT be less than the price determined in accordance with the pricing provisions of <strong>Chapter V (Preferential Issue) of SEBI (ICDR) Regulations, 2018</strong> (i.e., higher of 90 trading days' VWAP or 10 trading days' VWAP preceding the Relevant Date, where Relevant Date = 30 days prior to the date of general meeting).",
+            "<strong>Valuation of IPR / Know-How / Value Addition [Reg. 34]:</strong> (1) The valuation of the intellectual property rights, know-how, or other value additions for which sweat equity shares are issued MUST be carried out by a <strong>Registered Valuer</strong> (registered under Section 247 of the Companies Act, 2013); (2) The Registered Valuer must submit a detailed report to the Board of Directors with proper justification; (3) The company must obtain a <strong>certificate from a Merchant Banker</strong> confirming that the valuation of IPR/know-how/value addition is in accordance with relevant accounting standards; and (4) A gist of the critical elements of the valuation report must be sent to shareholders along with the notice of the general meeting.",
+            "<strong>Mandatory 3-Year Lock-In [Reg. 35]:</strong> Sweat equity shares issued by a listed company MUST be locked in for a period of <strong>3 YEARS from the date of allotment</strong> (and the lock-in provisions of ICDR Preferential Issue apply mutatis mutandis).",
+            "<strong>Accounting Treatment [Reg. 36]:</strong> (a) Where sweat equity shares are issued for a <strong>non-cash consideration</strong> on the basis of a valuation report, such non-cash consideration is treated in the books as: (i) a <strong>depreciable or amortizable asset</strong> (carried to the Balance Sheet as per Accounting Standards/Ind-AS); OR (ii) where clause (i) is not applicable, <strong>expensed</strong> as provided in the Accounting Standards; (b) Where issued for cash/discount, the difference between fair value and issue price is treated as employee compensation expense.",
+            "<strong>Managerial Remuneration Ceiling & General Meeting Disclosures [Reg. 37 & 38]:</strong> Any sweat equity shares issued to a director/manager shall be treated as part of <strong>managerial remuneration under Sections 197 and 198 of the Companies Act, 2013</strong> if issued for non-cash consideration which does not take the form of an asset carried to the balance sheet, OR if issued for cash/discount. Also, each issue requires a separate Special Resolution valid for allotment within <strong>12 months</strong> from passing of SR."
+          ],
+          hinglishExample:
+            "Maan lo ek director ne company ko ek mobile app algorithm diya aur uske badle company use ₹10 Crore ke Sweat Equity Shares dena chahti hai. SEBI kehti hai: (1) Pehle ek Registered Valuer us app ki asli keemat nikalega aur Merchant Banker accounting compliance certify karega—taaki ₹10 Lakh ke app ko ₹10 Crore ka na dikha diya jaaye!; (2) Share ka price ICDR Preferential Issue ke formula (90-day / 10-day VWAP) se kam nahi ho sakta; (3) Shareholders ko general meeting notice ke saath valuation report ka summary bhejna hoga; aur (4) Allotment ke baad director un shares ko 3 SAAL tak bech nahi sakta ('Mandatory 3-Year Lock-in')!",
+          csTrap:
+            "Compare Lock-In Periods across all schemes: ESOS = No mandatory lock-in (company's choice); ESPS = Minimum 1 YEAR from allotment; Sweat Equity = Mandatory 3 YEARS from allotment!"
+        },
+        {
+          id: "sbeb-ch4-sweat-listing-general",
+          chapter: "CH_IV",
+          regBadge: "Regulation 39, 40 & 41",
+          chapterTag: "Chapter IV • Listing of Sweat Equity & Public Issue Prior Conditions",
+          title: "Listing of Sweat Equity Shares [Reg. 39–40] & Restrictions Before IPO [Reg. 41]",
+          statutoryText:
+            "Sweat equity shares issued by a listed company are eligible for listing only if issued in strict conformity with Chapter IV, and special rules govern sweat equity issued prior to an Initial Public Offer (IPO).",
+          bullets: [
+            "<strong>Listing Eligibility & In-Principle Approval [Reg. 39–40]:</strong> Sweat equity shares issued by a listed company shall be eligible for listing on recognized stock exchanges ONLY IF the issue is in accordance with these Regulations (including prior In-Principle Approval from stock exchanges, Registered Valuer report, Merchant Banker certificate, and compliance with the 15%/25% quantum limits).",
+            "<strong>Sweat Equity Issued Prior to IPO [Reg. 41]:</strong> Any sweat equity shares issued by an unlisted company prior to its Initial Public Offer (IPO) shall be subject to the <strong>lock-in provisions specified in the SEBI (ICDR) Regulations, 2018</strong> (1-year post-IPO lock-in for non-promoters / 18-month or 3-year lock-in if forming part of Minimum Promoters' Contribution).",
+            "<strong>Auditor / Secretarial Auditor Compliance Certificate [Reg. 38]:</strong> The Board of Directors must place before the shareholders at the subsequent AGM a certificate from the Secretarial Auditor confirming that the issue of sweat equity shares has been made in accordance with these Regulations and the Special Resolution."
+          ],
+          hinglishExample:
+            "Agar ek listed company bina Registered Valuer ki report liye ya 15% ki annual limit tod kar Sweat Equity shares allot kar deti hai, toh Stock Exchange un shares ko list hi nahi karega [Reg. 39]! Aur agar koi unlisted company IPO laane se pehle apne founders/employees ko sweat equity de chuki hai, toh IPO aane ke baad un shares par SEBI (ICDR) Regulations ke lock-in rules lag jayenge [Reg. 41].",
+          csTrap:
+            "Check validity of Special Resolution for Sweat Equity: Under Reg. 32(4), the allotment of sweat equity shares MUST be completed within 12 MONTHS from the date of passing of the Special Resolution!"
+        },
+        {
+          id: "sbeb-ch5-relaxations-schedule1",
+          chapter: "CH_V",
+          regBadge: "Regulation 42 to 46 & Schedule I",
+          chapterTag: "Chapter V & Schedule I • SEBI Power to Relax & Mandatory Disclosures",
+          title: "SEBI Exemption/Relaxation Power [Reg. 42], Repeal/Savings [Reg. 46] & Schedule I Disclosures",
+          statutoryText:
+            "Chapter V empowers SEBI to grant procedural relaxations in genuine cases while preserving actions under the repealed 2014 Regulations, and Schedule I prescribes exhaustive disclosures in the Explanatory Statement, Grant Letter, and Annual Report.",
+          bullets: [
+            "<strong>Power to Relax Strict Enforcement [Reg. 42]:</strong> SEBI may, suo motu or on an application made by a listed company (accompanied by prescribed non-refundable fee), relax the strict enforcement of any procedural requirement of these Regulations if it is satisfied that the non-compliance was caused due to factors beyond the control of the company or the requirement is procedural/technical in nature.",
+            "<strong>Repeal & Savings [Reg. 46]:</strong> Repeals the erstwhile SEBI (Share Based Employee Benefits) Regulations, 2014 and SEBI (Issue of Sweat Equity) Regulations, 2002, consolidating both into the unified 2021 Regulations while saving all prior valid grants, trusts, and schemes.",
+            "<strong>Schedule I — Part A (Minimum Provisions in Trust Deed):</strong> Details of trust, powers/duties of trustees, prohibition on voting by trust, separate books for multiple schemes, and utilization of funds.",
+            "<strong>Schedule I — Part B (Terms of Schemes & Grant Disclosures):</strong> Brief description of scheme, identification of eligible classes of employees, vesting requirements & period, maximum/minimum exercise price formula, exercise period & lapse conditions, lock-in period, and maximum quantum of options/shares.",
+            "<strong>Schedule I — Part C (Explanatory Statement to General Meeting Notice):</strong> Total number of options/SARs/shares to be granted, identification of classes, appraisal process, vesting conditions, secondary acquisition limits (2% annual / 5% overall), accounting policy confirmation, and method of valuation.",
+            "<strong>Schedule I — Part F (Annual Report / Website Disclosures):</strong> Diluted EPS pursuant to issue of shares, details of options granted/vested/exercised/lapsed during the year, weighted-average exercise prices, and Trust shareholdings (opening, acquired, transferred, closing)."
+          ],
+          hinglishExample:
+            "Kisi company ke HR department ne galti se form bhejne mein 2 din ki technical deri kar di jo company ke control ke bahar thi (jaise technical portal crash)—toh company Reg. 42 ke तहत SEBI ko application dekar procedural relaxation maang sakti hai! Aur jab company AGM/EGM ka notice bhejti hai, toh Schedule I ke तहत shareholders ko poora hisab dena padta hai ki kitne options denge, price kaise niklega, aur Annual Report mein dikhana padta hai ki saal bhar mein kitne ESOPs grant aur exercise hue.",
+          csTrap:
+            "Remember the merger history in Reg. 46: Before 2021, SBEB (2014 Regulations) and Sweat Equity (2002 Regulations) were two separate SEBI Regulations—SEBI merged both into a single unified code on August 13, 2021!"
+        },
+        {
+          id: "sbeb-ch2-corporate-actions-repricing",
+          chapter: "CH_II",
+          regBadge: "Regulation 7(4) & Reg. 14",
+          chapterTag: "Chapter II • Corporate Actions (Bonus/Split/Merger) & Insider Trading Compliance",
+          title: "Adjustment for Corporate Actions (Bonus, Rights, Split, Merger) & PIT / SAST Compliance",
+          statutoryText:
+            "When a company declares a bonus issue, stock split, rights issue, or undergoes a merger/demerger while employee options or SARs are unvested or unexercised, the Compensation Committee adjusts the grant price and number of options without needing a fresh Special Resolution.",
+          bullets: [
+            "<strong>Fair & Reasonable Adjustment for Corporate Actions [Proviso to Reg. 7(1)]:</strong> In case of corporate actions such as <strong>Rights Issues, Bonus Issues, Merger, Sale of Division, Stock Split, or Consolidation of Shares</strong>, the Compensation Committee may make a fair and reasonable adjustment to the number of options/SARs and the exercise price—<strong>WITHOUT requiring a fresh Special Resolution</strong>—provided such adjustment is not prejudicial to the employees and preserves the economic value of the grant.",
+            "<strong>Repricing of Underwater Options [Reg. 7(2)-(3)]:</strong> If the market price of shares falls sharply below the exercise price ('underwater options'), the company may reprice unexercised options downwards ONLY IF: (a) the scheme specifically provides for repricing; (b) the repricing is NOT detrimental to employees; and (c) prior approval of shareholders by <strong>Special Resolution</strong> is obtained.",
+            "<strong>Interplay with SEBI (PIT) Regulations, 2015:</strong> Under PIT Regulations, the <strong>exercise of ESOPs</strong> at a pre-determined exercise price is <strong>exempt from Trading Window closure restrictions and Contra-Trade ban</strong>, PROVIDED the sale of shares acquired upon ESOP exercise remains subject to Trading Window closure, Pre-clearance, and Contra-Trade rules (if sold, employee cannot buy from open market for 6 months, though another ESOP exercise is allowed!).",
+            "<strong>Interplay with SEBI (SAST) Regulations, 2011:</strong> Shares held by an Employee Benefit Trust are <strong>excluded from the denominator</strong> when calculating the 90% delisting threshold under Delisting Regulations, and acquisition by Trust within statutory limits does not trigger open offer obligations."
+          ],
+          hinglishExample:
+            "Socho tumhare paas ₹200 exercise price wale 100 ESOPs the. Achanak company ne 1:1 Bonus Issue declare kar diya, jisse share ka market price ₹400 se aadha hokar ₹200 ho gaya! Agar ESOP adjust na hon toh tumhara saara fayda khatam ho jayega! Isliye Compensation Committee bina kisi naye Special Resolution ke tumhare 100 ESOPs ko double karke 200 ESOPs kar degi aur exercise price aadha karke ₹100 kar degi—taaki tumhari total value pehle jaisi safe rahe!",
+          csTrap:
+            "Exam Favourite Distinction under Reg. 7: Adjusting ESOP quantity/price for Bonus/Split/Rights/Merger = NO Special Resolution needed (Compensation Committee power); Repricing underwater options due to market fall = Special Resolution REQUIRED!"
+        },
+        {
+          id: "sbeb-ch2-winding-up-transfer",
+          chapter: "CH_II",
+          regBadge: "Regulation 8 & Reg. 9(7)",
+          chapterTag: "Chapter II • Winding Up of Scheme & Transfer of Excess Trust Funds/Shares",
+          title: "Winding Up of SBEB Scheme [Reg. 8] & Transfer of Residual Shares / Funds Between Schemes",
+          statutoryText:
+            "Regulation 8 governs the orderly winding up of an SBEB scheme or Trust, ensuring that any surplus shares or funds remaining after settling all employee obligations are either transferred to another approved SBEB scheme or utilized strictly for employee welfare.",
+          bullets: [
+            "<strong>Winding Up of Scheme / Trust [Reg. 8(1)]:</strong> In case of winding up of the schemes being implemented by a company through a Trust, the excess monies or shares remaining with the Trust after meeting all the obligations, if any, shall be utilized for <strong>repayment of loan</strong> (if borrowed from the company/bank for secondary acquisition) OR by way of <strong>distribution to employees</strong> as recommended by the Compensation Committee.",
+            "<strong>Transfer Between Schemes [Reg. 8(2)]:</strong> Where a company has multiple SBEB schemes implemented through a single Trust or separate Trusts, unutilized shares or funds of one scheme may be transferred to another approved SBEB scheme of the company ONLY with the <strong>prior approval of shareholders by Special Resolution</strong>.",
+            "<strong>Unvested / Lapsed Options Pool:</strong> Options or SARs that lapse due to resignation, termination, or non-fulfillment of performance conditions can be re-granted by the Compensation Committee to other eligible employees in accordance with the terms of the approved scheme without requiring fresh shareholder approval (as long as overall scheme pool size is not exceeded)."
+          ],
+          hinglishExample:
+            "Maan lo ek 5-saal ki ESOS scheme khatam ('Wind Up') ho gayi aur saare employees ko shares dene ke baad bhi Trust ke account mein ₹20 Lakh cash aur 5,000 shares bache reh gaye! Kya Promoter woh ₹20 Lakh apni jeb mein daal sakta hai? Bilkul nahi! Reg. 8 ke तहत pehle Trust ka loan chukaya jayega, aur jo bachega woh Compensation Committee ke recommendation par employees mein baanta jayega (ya Special Resolution pass karke company ki kisi doosri employee welfare scheme mein transfer kiya jayega)!",
+          csTrap:
+            "Excess money/shares upon winding up of a Trust CANNOT revert to the company's general profits or promoters—it must either repay the Trust's acquisition loan or be distributed to employees as recommended by the Compensation Committee!"
+        }
+      ];
+
+      /* =========================================================================
+         4 COMPREHENSIVE COMPARISON MATRICES & TIMELINES
+         ========================================================================= */
+      const fiveSchemesMatrix = [
+        {
+          feature: "Governing Part & Reg.",
+          esos: "Part A [Reg. 16–20]",
+          esps: "Part B [Reg. 21–22]",
+          sar: "Part C [Reg. 23–25]",
+          gebsRbs: "Part D (GEBS) [Reg. 26–27] & Part E (RBS) [Reg. 28–29]"
+        },
+        {
+          feature: "Nature of Benefit",
+          esos: "Future option (right, not obligation) to buy equity shares at pre-set Exercise Price",
+          esps: "Immediate offer/allotment of equity shares to employees (public issue or separate)",
+          sar: "Right to receive Appreciation (Market Price minus Base Price) in Cash or Equity Shares",
+          gebsRbs: "Healthcare, sickness, accident, scholarship, welfare (GEBS) or post-retirement benefits (RBS)"
+        },
+        {
+          feature: "Implementation Route",
+          esos: "Direct Route OR Irrevocable Trust Route",
+          esps: "Direct Route OR Irrevocable Trust Route",
+          sar: "Direct Route (if cash-settled / fresh issue) OR Irrevocable Trust Route",
+          gebsRbs: "MANDATORILY through an Irrevocable Trust Route only"
+        },
+        {
+          feature: "Minimum Vesting Period",
+          esos: "Minimum 1 YEAR (except death/permanent incapacity; merger period credited)",
+          esps: "NO vesting period (shares are allotted upfront)",
+          sar: "Minimum 1 YEAR (except death/permanent incapacity)",
+          gebsRbs: "As per scheme welfare/retirement eligibility rules (no 1-year option vesting)"
+        },
+        {
+          feature: "Mandatory Lock-In Period",
+          esos: "NO mandatory statutory lock-in post-exercise (company may specify)",
+          esps: "Minimum 1 YEAR lock-in from date of allotment (except public issue / death / incapacity)",
+          sar: "NO mandatory lock-in on equity-settled shares (company may specify)",
+          gebsRbs: "Shares held by Trust; benefits distributed per scheme rules"
+        },
+        {
+          feature: "Secondary Acquisition / Asset Cap",
+          esos: "2% annual cap; 5% cumulative cap across ESOS + ESPS + SAR",
+          esps: "2% annual cap; 5% cumulative cap across ESOS + ESPS + SAR",
+          sar: "2% annual cap; 5% cumulative cap across ESOS + ESPS + SAR",
+          gebsRbs: "2% annual & 2% cumulative secondary cap; company shares ≤ 10% of total scheme assets"
+        }
+      ];
+
+      const secondaryCapsMatrix = [
+        {
+          limitType: "Annual Secondary Acquisition Cap [Reg. 3(10)]",
+          statutoryCeiling: "Maximum 2% of paid-up equity capital in any single Financial Year",
+          referenceBase: "Paid-up equity capital as at the end of the previous financial year"
+        },
+        {
+          limitType: "Cumulative Ceiling — Part A (ESOS), Part B (ESPS) & Part C (SAR) [Reg. 3(11)(a)]",
+          statutoryCeiling: "Maximum 5% of paid-up equity capital at any point of time",
+          referenceBase: "Paid-up equity capital at end of FY immediately prior to year of SR approval"
+        },
+        {
+          limitType: "Cumulative Ceiling — Part D (GEBS) & Part E (RBS) [Reg. 3(11)(b)]",
+          statutoryCeiling: "Maximum 2% of paid-up equity capital at any point of time",
+          referenceBase: "Paid-up equity capital at end of FY immediately prior to year of SR approval"
+        },
+        {
+          limitType: "Aggregate Ceiling Across ALL Schemes Combined [Reg. 3(11)(c)]",
+          statutoryCeiling: "Maximum 5% AGGREGATE of paid-up equity capital across all schemes combined",
+          referenceBase: "Paid-up equity capital at end of FY immediately prior to year of SR approval"
+        },
+        {
+          limitType: "GEBS / RBS Scheme Asset Ceiling [Reg. 27 & Reg. 29]",
+          statutoryCeiling: "Company / listed holding company shares held by Trust ≤ 10% of total scheme assets",
+          referenceBase: "Book value, market value, or fair value of total scheme assets (whichever is lower)"
+        },
+        {
+          limitType: "Minimum Holding Period by Trust [Reg. 3(14)]",
+          statutoryCeiling: "Minimum 6 MONTHS holding before Trust can sell on secondary market",
+          referenceBase: "Exempt if tendered in Open Offer, Delisting, Buy-Back, Scheme, or employee exercise"
+        },
+        {
+          limitType: "Unappropriated Inventory Deadline [Reg. 3(12)]",
+          statutoryCeiling: "Must be appropriated/granted by end of SUBSEQUENT Financial Year",
+          referenceBase: "Extendable by maximum 1 additional year with Compensation Committee approval"
+        }
+      ];
+
+      const sweatEquityMatrix = [
+        {
+          parameter: "Eligible Persons [Reg. 30–31]",
+          listedCompanyRule: "Permanent/designated employees & Directors (excluding Independent Directors) of company or subsidiary (India/abroad) or holding company",
+          specialNotes: "Promoters/Promoter Group eligible ONLY with Separate SR via Postal Ballot/e-voting (promoters abstain)"
+        },
+        {
+          parameter: "Consideration [Reg. 30]",
+          listedCompanyRule: "Issued at a discount OR for consideration other than cash (know-how, IPR, or value additions)",
+          specialNotes: "Cannot be issued merely for routine cash subscription without know-how/IPR/value addition"
+        },
+        {
+          parameter: "Annual Quantum Cap [Reg. 32(1)]",
+          listedCompanyRule: "Maximum 15% of existing paid-up equity share capital in a financial year",
+          specialNotes: "Unlike Companies Act Rule 8, there is NO ₹5 Crore alternative limit for listed companies"
+        },
+        {
+          parameter: "Overall Cumulative Cap [Reg. 32(1)]",
+          listedCompanyRule: "Maximum 25% of paid-up equity share capital at any point of time",
+          specialNotes: "For Innovators Growth Platform (IGP) companies: raised to 50% for up to 10 years from incorporation"
+        },
+        {
+          parameter: "Minimum Pricing [Reg. 33]",
+          listedCompanyRule: "Determined as per SEBI (ICDR) Regulations, 2018 Chapter V (Preferential Issue pricing)",
+          specialNotes: "Higher of 90 trading days' VWAP or 10 trading days' VWAP preceding Relevant Date"
+        },
+        {
+          parameter: "Valuation & Certification [Reg. 34]",
+          listedCompanyRule: "Valuation of IPR/know-how/value addition by a Registered Valuer + Merchant Banker certificate",
+          specialNotes: "Gist of Registered Valuer's report must be sent to shareholders with general meeting notice"
+        },
+        {
+          parameter: "Mandatory Lock-In & SR Validity [Reg. 32(4) & 35]",
+          listedCompanyRule: "Mandatory 3 YEARS lock-in from date of allotment; allotment within 12 MONTHS of SR",
+          specialNotes: "Annual Secretarial Auditor certificate required at AGM confirming compliance [Reg. 38]"
+        }
+      ];
+
+      const approvalsTimelinesMatrix = [
+        {
+          event: "Separate Special Resolution Triggers [Reg. 6 & Reg. 32]",
+          ruleOrTimeline: "≥75% Shareholders' Vote (Postal Ballot / e-voting for Sweat Equity to Promoters)",
+          mandatoryConditions: "(1) Secondary acquisition by Trust; (2) Grant to subsidiary/holding employees; (3) Grant ≥1% of issued capital to an identified employee in 1 year; (4) Variation of scheme terms; (5) Transfer between schemes; (6) Sweat equity to Promoters"
+        },
+        {
+          event: "In-Principle Stock Exchange Approval [Reg. 10 & Reg. 40]",
+          ruleOrTimeline: "PRIOR to making any Grant (SBEB) or Allotment (Sweat Equity)",
+          mandatoryConditions: "Filed with recognized stock exchanges where equity shares are listed along with Trust Deed & SR"
+        },
+        {
+          event: "Minimum Vesting Period (ESOS & SAR) [Reg. 18 & Reg. 24]",
+          ruleOrTimeline: "Minimum 1 YEAR from date of Grant",
+          mandatoryConditions: "Does NOT apply on Death or Permanent Incapacity (immediate vesting); prior option period in merged company is credited"
+        },
+        {
+          event: "Mandatory Lock-In Periods [Reg. 18, 22 & 35]",
+          ruleOrTimeline: "ESOS: Nil (company's choice) | ESPS: Min 1 YEAR | Sweat Equity: Min 3 YEARS",
+          mandatoryConditions: "ESPS 1-year lock-in exempt if part of public issue at same price or on death/permanent incapacity"
+        },
+        {
+          event: "AGM Secretarial Auditor Certificate [Reg. 13 & Reg. 38]",
+          ruleOrTimeline: "Placed before shareholders at EVERY Annual General Meeting (AGM)",
+          mandatoryConditions: "Certifies that SBEB schemes and Sweat Equity issues comply with SEBI 2021 Regulations & Shareholders' SR"
+        },
+        {
+          event: "Sweat Equity Allotment Window [Reg. 32(4)]",
+          ruleOrTimeline: "Within 12 MONTHS from date of passing Special Resolution",
+          mandatoryConditions: "Fresh Special Resolution required if allotment is not completed within 12 months"
+        }
+      ];
+
+      /* =========================================================================
+         22 ACTIVE-RECALL FLASHCARDS (HIGH-YIELD EXAM NUMBERS & RULES)
+         ========================================================================= */
+      const flashcardsData = [
+        {
+          id: "sbeb-fc-1",
+          badge: "Reg. 2(1)(i) • Employee Exclusions",
+          question: "Which categories of directors and shareholders are excluded from the definition of 'Employee' under SBEB Regulations?",
+          answer: "(1) Independent Directors (always excluded); (2) Promoters / Promoter Group; and (3) Directors holding >10% of outstanding equity shares (directly or through relatives/body corporate). Exception: Exclusions (2) & (3) do NOT apply for 10 years to a DPIIT-recognized Startup."
+        },
+        {
+          id: "sbeb-fc-2",
+          badge: "Reg. 2(1)(jj) • Relevant Date",
+          question: "What is the 'Relevant Date' for Grant vs. Exercise under SBEB Regulations?",
+          answer: "For GRANT: Date of the Compensation Committee meeting on which the grant is made. For EXERCISE: Date on which the notice of exercise is given by the employee to the company or Trust."
+        },
+        {
+          id: "sbeb-fc-3",
+          badge: "Reg. 3(1) • Mandatory Trust Route",
+          question: "Which SBEB schemes MUST be implemented compulsorily through an irrevocable Trust?",
+          answer: "Any scheme involving (1) Secondary Acquisition of shares, (2) Gift of shares, or (3) General Employee Benefits Scheme (GEBS) / Retirement Benefit Scheme (RBS)."
+        },
+        {
+          id: "sbeb-fc-4",
+          badge: "Reg. 3(4)-(5) • Trustee Disqualifications",
+          question: "Who cannot be appointed as a Trustee of an Employee Welfare Trust, and can the Trust vote on shares held by it?",
+          answer: "Directors, KMPs, Promoters (or their relatives) of the company/holding/subsidiary/associate, OR any person beneficially holding ≥10% of paid-up share capital cannot be Trustees. Further, Trustees CANNOT vote on shares held by the Trust."
+        },
+        {
+          id: "sbeb-fc-5",
+          badge: "Reg. 3(10) • Annual Secondary Cap",
+          question: "What is the maximum Secondary Acquisition allowed by a Trust in a single financial year?",
+          answer: "2% of the paid-up equity share capital of the company as at the end of the previous financial year."
+        },
+        {
+          id: "sbeb-fc-6",
+          badge: "Reg. 3(11) • Cumulative Secondary Caps",
+          question: "What are the cumulative Secondary Acquisition ceilings for ESOS/ESPS/SAR, GEBS/RBS, and all schemes combined?",
+          answer: "5% for ESOS + ESPS + SAR; 2% for GEBS + RBS; and 5% AGGREGATE CEILING across all schemes combined."
+        },
+        {
+          id: "sbeb-fc-7",
+          badge: "Reg. 3(14) • Trust Holding Period",
+          question: "For how long must a Trust hold shares acquired via secondary acquisition before selling them on the exchange?",
+          answer: "Minimum 6 MONTHS (except when tendered in an Open Offer, Delisting Offer, Buy-Back, Scheme of Arrangement, or transferred to employees upon exercise)."
+        },
+        {
+          id: "sbeb-fc-8",
+          badge: "Reg. 3(12) • Unappropriated Inventory",
+          question: "By when must unappropriated shares held by a Trust be granted/appropriated to employees?",
+          answer: "By the end of the SUBSEQUENT financial year (extendable by maximum 1 additional year with Compensation Committee approval)."
+        },
+        {
+          id: "sbeb-fc-9",
+          badge: "Reg. 5 • Compensation Committee",
+          question: "Can the Nomination & Remuneration Committee (NRC) act as the Compensation Committee, and what is the director composition rule?",
+          answer: "Yes, the NRC under LODR Reg. 19 can be designated as the Compensation Committee, provided it has a MAJORITY of Independent Directors."
+        },
+        {
+          id: "sbeb-fc-10",
+          badge: "Reg. 6 • 1% Grant Trigger",
+          question: "When does a grant of options/SARs/shares to an identified employee require a SEPARATE Special Resolution?",
+          answer: "When the grant to identified employees during ANY ONE YEAR is equal to or exceeds 1% (≥1%) of the issued capital (excluding outstanding warrants and conversions) at the time of grant."
+        },
+        {
+          id: "sbeb-fc-11",
+          badge: "Reg. 7 • Variation & Corporate Actions",
+          question: "Does adjusting ESOP quantity and exercise price for a Bonus Issue or Stock Split require a Special Resolution?",
+          answer: "NO. Fair and reasonable adjustments for corporate actions (bonus, rights, split, consolidation, merger) can be made directly by the Compensation Committee; SR is needed only for repricing underwater options."
+        },
+        {
+          id: "sbeb-fc-12",
+          badge: "Reg. 9 • Death & Permanent Incapacity",
+          question: "What happens to unvested options/SARs if an employee dies or suffers permanent incapacity while in employment?",
+          answer: "The 1-year minimum vesting period does NOT apply—ALL granted options/SARs vest IMMEDIATELY in the legal heirs/nominees (on death) or in the employee (on the date of permanent incapacitation)."
+        },
+        {
+          id: "sbeb-fc-13",
+          badge: "Reg. 13 • AGM Certificate",
+          question: "Whose compliance certificate must be placed before shareholders at every AGM regarding SBEB schemes?",
+          answer: "A certificate from the SECRETARIAL AUDITOR confirming that the scheme(s) has been implemented in accordance with SEBI (SBEB & SE) Regulations, 2021 and the shareholders' resolution."
+        },
+        {
+          id: "sbeb-fc-14",
+          badge: "Reg. 18 • ESOS Vesting & Merger Credit",
+          question: "What is the minimum vesting period for ESOS, and how are options held in an amalgamated transferor company treated?",
+          answer: "Minimum vesting period is 1 YEAR; however, the period during which options were held in an amalgamated/merged transferor company is adjusted/credited against this 1-year period."
+        },
+        {
+          id: "sbeb-fc-15",
+          badge: "Reg. 22 • ESPS Lock-In",
+          question: "What is the mandatory lock-in period for shares allotted under an Employee Stock Purchase Scheme (ESPS)?",
+          answer: "Minimum 1 YEAR from the date of allotment (except when ESPS is part of a public issue at the same price, or on death/permanent incapacity)."
+        },
+        {
+          id: "sbeb-fc-16",
+          badge: "Reg. 23–25 • SAR Settlement",
+          question: "How is 'Appreciation' calculated in a Stock Appreciation Rights (SAR) scheme, and how can it be settled?",
+          answer: "Appreciation = Market Price on exercise date minus SAR Base/Grant Price. It can be settled in CASH (Cash-Settled SAR) or EQUITY SHARES (Equity-Settled SAR), after a minimum 1-year vesting period."
+        },
+        {
+          id: "sbeb-fc-17",
+          badge: "Reg. 27 & 29 • GEBS / RBS Asset Cap",
+          question: "What is the maximum limit on company shares held by a Trust under GEBS or RBS?",
+          answer: "Shares of the company (or its listed holding company) held by the Trust cannot exceed 10% of the book value, market value, or fair value of total scheme assets, whichever is lower."
+        },
+        {
+          id: "sbeb-fc-18",
+          badge: "Reg. 32(1) • Sweat Equity Limits",
+          question: "What are the annual and overall quantum ceilings for Sweat Equity Shares by a listed company (and IGP companies)?",
+          answer: "Maximum 15% of existing paid-up equity capital in a year, and 25% overall at any time (for Innovators Growth Platform / IGP companies: 15% per year, and up to 50% overall for 10 years from incorporation)."
+        },
+        {
+          id: "sbeb-fc-19",
+          badge: "Reg. 32(2) • Sweat Equity to Promoters",
+          question: "Can Sweat Equity Shares be issued to Promoters of a listed company? If yes, how?",
+          answer: "Yes, ONLY with a SEPARATE Special Resolution passed via Postal Ballot and/or e-voting, in which the Promoter(s) proposed to be allotted sweat equity do NOT participate/vote."
+        },
+        {
+          id: "sbeb-fc-20",
+          badge: "Reg. 33 & 34 • Sweat Equity Pricing & Valuation",
+          question: "How is the minimum price of Sweat Equity Shares determined, and who values the IPR/know-how?",
+          answer: "Minimum price is determined per SEBI (ICDR) Preferential Issue pricing norms (higher of 90-day or 10-day VWAP), and IPR/know-how/value addition must be valued by a REGISTERED VALUER (with a Merchant Banker compliance certificate)."
+        },
+        {
+          id: "sbeb-fc-21",
+          badge: "Reg. 35 • Sweat Equity Lock-In",
+          question: "What is the mandatory lock-in period for Sweat Equity Shares issued by a listed company?",
+          answer: "Mandatory lock-in of 3 YEARS from the date of allotment."
+        },
+        {
+          id: "sbeb-fc-22",
+          badge: "Reg. 32(4) • SR Validity for Sweat Equity",
+          question: "Within what period from passing the Special Resolution must Sweat Equity Shares be allotted?",
+          answer: "Within 12 MONTHS from the date of passing of the Special Resolution."
+        }
+      ];
+
+      /* =========================================================================
+         15 CS PROFESSIONAL SCENARIO MCQS WITH EASY HINGLISH EXPLANATIONS
+         ========================================================================= */
+      const quizData = [
+        {
+          id: "sbeb-q1",
+          tag: "Reg. 2(1)(i) • Employee Eligibility & Startup Carve-out",
+          scenario: "NexGen Robotics Ltd. (a 12-year-old listed company, NOT a DPIIT Startup) proposes granting ESOPs to: (i) Ms. Kavita, a Non-Executive Independent Director; (ii) Mr. Arjun, a Whole-Time Director holding 12% of the company's equity shares; and (iii) Mr. Sam, an employee of its wholly-owned subsidiary in Germany.",
+          question: "Who among the three is eligible to receive ESOPs under SEBI (SBEB & SE) Regulations, 2021?",
+          options: [
+            "All three are eligible",
+            "Only Mr. Sam (employee of the foreign subsidiary)—Ms. Kavita (Independent Director) and Mr. Arjun (Director holding >10% equity) are strictly excluded",
+            "Ms. Kavita and Mr. Sam only",
+            "Mr. Arjun and Mr. Sam only"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Reg. 2(1)(i) ke तहत Independent Director ko kabhi ESOP nahi mil sakta, aur jo Director 10% se zyada (>10%) shares rakhta hai woh bhi excluded hai (kyunki company 12 saal purani hai, DPIIT startup ka 10-year exemption nahi milega). Lekin foreign subsidiary ke employee Mr. Sam ko ESOP mil sakta hai!"
+        },
+        {
+          id: "sbeb-q2",
+          tag: "Reg. 3(4)-(5) • Trust Governance & Voting",
+          scenario: "Starline Retail Ltd. establishes an irrevocable Employee Welfare Trust for its ESOS scheme and appoints its Chief Financial Officer (CFO) as one of the Trustees. The Trust holds 3.5% equity shares of Starline Retail Ltd. and intends to vote in favour of a merger resolution at the upcoming EGM.",
+          question: "Identify the two statutory violations under Regulation 3 of SEBI (SBEB & SE) Regulations, 2021:",
+          options: [
+            "No violation; CFO is an employee and Trust is a registered shareholder",
+            "(1) A KMP (CFO) is disqualified from being appointed as a Trustee under Reg. 3(4); and (2) Trustees are strictly prohibited from voting on shares held by the Trust under Reg. 3(5)",
+            "Only the voting is invalid; CFO can be a Trustee",
+            "Trust can hold maximum 1% shares"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Reg. 3(4) ke तहत koi bhi Director, KMP (jaise CFO), Promoter ya ≥10% shareholder Trust ka Trustee nahi ban sakta! Aur Reg. 3(5) saaf kehta hai ki Trust apne paas rakhe shares par kabhi vote nahi daal sakta!"
+        },
+        {
+          id: "sbeb-q3",
+          tag: "Reg. 3(10)-(11) • Secondary Acquisition Ceilings",
+          scenario: "Omega Industries Ltd. operates an ESOS scheme and a GEBS scheme through an Employee Welfare Trust. Its paid-up equity share capital is 10,00,00,000 shares. The Trust already holds 4.2% shares under ESOS via secondary acquisition and now wants to acquire another 1.5% shares via secondary acquisition for GEBS in the current financial year.",
+          question: "Is this 1.5% secondary acquisition permissible under Regulation 3(11)?",
+          options: [
+            "Yes, because 1.5% is within the 2% annual cap and 2% GEBS cap",
+            "No, because although 1.5% is within the 2% annual/GEBS limit, the aggregate secondary acquisition across ALL schemes (4.2% + 1.5% = 5.7%) exceeds the overall 5% aggregate ceiling under Reg. 3(11)(c)",
+            "Yes, because combined limit is 7% (5% + 2%)",
+            "No, because GEBS cannot acquire shares from the secondary market"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Yaad rakhna—ESOS/ESPS/SAR ka cap 5% hai, GEBS/RBS ka cap 2% hai, lekin SAARI schemes ko milakar total ceiling bhi 5% hi hai (5% + 2% = 7% nahi hota)! Yahan 4.2% + 1.5% = 5.7% ho raha hai jo 5% ki aggregate limit tod raha hai."
+        },
+        {
+          id: "sbeb-q4",
+          tag: "Reg. 6 • Separate Special Resolution Triggers",
+          scenario: "Apex Tech Ltd. (paid-up capital: 5,00,00,000 equity shares) has an approved ESOS scheme. The Compensation Committee proposes granting 6,00,000 options (1.2% of issued capital) to its newly hired Chief Technology Officer (CTO) during the current financial year.",
+          question: "What shareholder approval requirement is triggered under Regulation 6(3)(d)?",
+          options: [
+            "No further shareholder approval is needed since the main ESOS scheme was already approved",
+            "A SEPARATE Special Resolution must be obtained because the grant to an identified employee during any 1 year is ≥ 1% of the issued capital (1.2% ≥ 1%)",
+            "Only an Ordinary Resolution at the AGM",
+            "Prior SEBI approval is mandatory"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Reg. 6(3)(d) ke तहत agar kisi ek employee ko ek saal mein company ke issued capital ke 1% ya usse zyada (≥1%) options/shares diye jaate hain, toh alag se ('Separate') Special Resolution pass karwana compulsory hai!"
+        },
+        {
+          id: "sbeb-q5",
+          tag: "Reg. 9(4)-(5) • Death & Permanent Incapacity",
+          scenario: "Mr. Vivek was granted 2,000 ESOPs on April 1, 2026 with a 2-year vesting schedule. Tragically, Mr. Vivek passed away in an accident on September 15, 2026 (after 5.5 months of grant).",
+          question: "What happens to the 2,000 unvested ESOPs under Regulation 9(4)?",
+          options: [
+            "All 2,000 ESOPs lapse because the minimum 1-year statutory vesting period was not completed",
+            "All 2,000 ESOPs vest IMMEDIATELY in Mr. Vivek's legal heirs or nominees, as the 1-year minimum vesting requirement does NOT apply in case of death",
+            "Only 50% vest after 1 year",
+            "The options revert to the Promoter Group"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Employee ki death ya permanent incapacity hone par 1 saal ka minimum vesting period wala rule maaf ho jaata hai—saare granted options usi din turant vest hokar nominee/legal heirs ko mil jaate hain [Reg. 9(4)-(5)]!"
+        },
+        {
+          id: "sbeb-q6",
+          tag: "Reg. 18(1) • Merger / Amalgamation Vesting Credit",
+          scenario: "Ms. Neha held 1,500 ESOPs in SoftCorp Ltd. for 9 months. SoftCorp Ltd. then amalgamated with MegaIT Ltd., and MegaIT Ltd. granted her 1,500 replacement ESOPs under its own ESOS scheme.",
+          question: "What is the minimum further vesting period Ms. Neha must complete in MegaIT Ltd. under the proviso to Regulation 18(1)?",
+          options: [
+            "A fresh full 12 months from the date of grant by MegaIT Ltd.",
+            "3 months (since the 9 months spent holding options in the amalgamated transferor company SoftCorp Ltd. are adjusted against the 1-year minimum vesting period)",
+            "0 months; all options vest immediately upon merger",
+            "6 months mandatory cooling-off"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Reg. 18(1) ke proviso ke mutabik purani merged company mein jitne mahine option hold kiye the (9 mahine), woh nayi company ke 12 mahine (1 year) ke minimum vesting period mein adjust ho jaate hain—toh sirf 3 mahine aur rukna hoga!"
+        },
+        {
+          id: "sbeb-q7",
+          tag: "Reg. 22(2) • ESPS Mandatory Lock-In",
+          scenario: "GreenEnergy Ltd. allots 50,000 equity shares to its employees at a 30% discount under an Employee Stock Purchase Scheme (ESPS) (not part of a public issue) on October 1, 2026.",
+          question: "Which lock-in restriction applies to these ESPS shares under Regulation 22(2)?",
+          options: [
+            "No lock-in applies; employees can sell immediately on BSE/NSE",
+            "Mandatory lock-in for a minimum period of 1 YEAR from the date of allotment (i.e., up to September 30, 2027)",
+            "Mandatory 3-year lock-in",
+            "6-month lock-in"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: ESPS mein shares turant allot ho jaate hain, isliye Reg. 22(2) ke तहत allotment ki date se kam se kam 1 SAAL ka mandatory lock-in lagta hai (jab tak woh public issue ka hissa na ho)!"
+        },
+        {
+          id: "sbeb-q8",
+          tag: "Reg. 27 & 29 • GEBS / RBS 10% Asset Ceiling",
+          scenario: "A Retirement Benefit Scheme (RBS) Trust of Alpha Pharma Ltd. has total scheme assets with a Book Value of ₹40 Crores, Market Value of ₹50 Crores, and Fair Value of ₹45 Crores.",
+          question: "What is the maximum value of Alpha Pharma Ltd. shares that the RBS Trust can hold under Regulation 29?",
+          options: [
+            "₹5 Crores (10% of ₹50 Cr Market Value)",
+            "₹4 Crores (10% of ₹40 Crores—being the LOWER of book value, market value, or fair value of total scheme assets)",
+            "₹4.5 Crores (10% of ₹45 Cr Fair Value)",
+            "₹20 Crores (50% of assets)"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: GEBS aur RBS Trust apne total assets ke Book Value, Market Value, ya Fair Value—jo bhi teeno mein sabse KAM ('whichever is lower') ho—uska maximum 10% hi company ke shares mein rakh sakte hain! Yahan ₹40 Cr sabse kam hai, toh 10% = ₹4 Crore limit hogi."
+        },
+        {
+          id: "sbeb-q9",
+          tag: "Reg. 32(1) • Sweat Equity Quantum Limits",
+          scenario: "Metro Logistics Ltd. (listed on NSE Main Board, paid-up equity capital ₹100 Crores) has never issued sweat equity before. In FY 2026–27, it proposes issuing ₹18 Crores of Sweat Equity Shares to its R&D team for proprietary supply-chain software.",
+          question: "Is the ₹18 Crore sweat equity issue permissible under Regulation 32(1)?",
+          options: [
+            "Yes, because it is below the 25% overall limit",
+            "No, because in any single financial year a listed company cannot issue sweat equity exceeding 15% of its existing paid-up equity share capital (₹15 Crores max)",
+            "Yes, because up to ₹20 Crores is allowed for software IPR",
+            "Yes, if approved by the Audit Committee"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Reg. 32(1) mein do limits hain: ek saal mein maximum 15% (₹100 Cr ka 15% = ₹15 Cr) aur lifetime overall maximum 25%. Yahan ek hi saal mein ₹18 Cr (18%) de rahe hain jo 15% annual cap tod raha hai!"
+        },
+        {
+          id: "sbeb-q10",
+          tag: "Reg. 32(1) Proviso • IGP Company Sweat Equity Ceiling",
+          scenario: "CloudAI Innovations Ltd., incorporated 4 years ago and listed on the Innovators Growth Platform (IGP), has already issued 30% sweat equity over the past 3 years and now wishes to issue another 12% sweat equity in the current year (total = 42%).",
+          question: "Is this proposed issue within the permissible ceiling under the proviso to Regulation 32(1)?",
+          options: [
+            "No, because 25% is the absolute ceiling for all listed companies",
+            "Yes, because for a company listed on the Innovators Growth Platform (IGP), the overall ceiling is 50% (within 10 years of incorporation) and 12% is within the 15% annual cap",
+            "No, because IGP companies cannot issue sweat equity",
+            "Yes, up to 75% is allowed"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Main board companies ke liye overall limit 25% hai, lekin Innovators Growth Platform (IGP) par listed companies ko incorporation ke 10 saal tak 50% tak overall sweat equity issue karne ki chhoot hai (bas ek saal mein 15% se zyada nahi hona chahiye)!"
+        },
+        {
+          id: "sbeb-q11",
+          tag: "Reg. 32(2) • Sweat Equity to Promoters",
+          scenario: "The Promoter-MD of Zenith BioTech Ltd. transfers a valuable patented drug formulation to the company and is proposed to be allotted 5% Sweat Equity Shares.",
+          question: "What specific voting rule applies to the shareholders' resolution under Regulation 32(2)-(3)?",
+          options: [
+            "Ordinary resolution at AGM where the Promoter-MD can vote",
+            "A SEPARATE Special Resolution passed through Postal Ballot and/or e-voting, where the Promoter-MD (proposed allottee) MUST NOT participate/vote",
+            "Unanimous Board resolution only",
+            "Promoters are completely barred from receiving sweat equity"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Promoters ko ESOP nahi mil sakta, par Sweat Equity mil sakti hai—bas shart yeh hai ki Postal Ballot/e-voting se alag ('Separate') Special Resolution pass ho aur jisko sweat equity mil rahi hai woh Promoter khud vote na daale [Reg. 32(2)-(3)]!"
+        },
+        {
+          id: "sbeb-q12",
+          tag: "Reg. 34 & 35 • Sweat Equity Valuation & Lock-In",
+          scenario: "Prime Auto Ltd. issues Sweat Equity Shares to its Chief Engineer after obtaining a valuation report from an internal Chartered Accountant (not a Registered Valuer). Further, the Chief Engineer wants to sell 50% of these shares after 18 months.",
+          question: "Identify the two statutory non-compliances under Regulations 34 and 35:",
+          options: [
+            "No non-compliance; internal CA valuation and 1-year lock-in are sufficient",
+            "(1) Valuation of IPR/know-how/value addition MUST be carried out by a REGISTERED VALUER (plus Merchant Banker certificate) under Reg. 34; and (2) Sweat equity shares have a mandatory 3-YEAR lock-in from allotment under Reg. 35",
+            "Only 6-month lock-in applies",
+            "Statutory Auditor must value the IPR"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Sweat Equity mein do pakke rules hain: (1) IPR/value addition ki valuation sirf ek REGISTERED VALUER hi kar sakta hai (Reg. 34); aur (2) Allotment ke baad 3 SAAL tak mandatory lock-in rehta hai, isliye 18 mahine mein shares nahi bech sakte (Reg. 35)!"
+        },
+        {
+          id: "sbeb-q13",
+          tag: "Reg. 13 • Annual Secretarial Auditor Certificate",
+          scenario: "At the AGM of Horizon Ltd., the Statutory Auditor presents a certificate confirming compliance with SEBI (SBEB & SE) Regulations, 2021, while no certificate is obtained from the Secretarial Auditor.",
+          question: "Has Horizon Ltd. complied with Regulation 13?",
+          options: [
+            "Yes, Statutory Auditor's certificate satisfies Regulation 13",
+            "No, Regulation 13 specifically mandates placing a certificate from the SECRETARIAL AUDITOR before the shareholders at every AGM",
+            "Yes, if the CFO signs a compliance declaration",
+            "Certificate is required only once every 3 years"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Reg. 13 ke तहत har AGM mein shareholders ke saamne SECRETARIAL AUDITOR ka certificate rakhna zaroori hai—Statutory Auditor ka certificate iska substitute nahi hai!"
+        },
+        {
+          id: "sbeb-q14",
+          tag: "Reg. 7 • Bonus Issue Adjustment vs. Repricing",
+          scenario: "Following a 2:1 Bonus Issue by Sapphire Ltd., the Compensation Committee proportionally increases the number of unvested ESOPs and reduces the exercise price to maintain economic neutrality, without calling an EGM for a Special Resolution.",
+          question: "Is the action of the Compensation Committee legally valid under Regulation 7?",
+          options: [
+            "Invalid; every change in exercise price requires a Special Resolution",
+            "Valid; the proviso to Regulation 7(1) expressly empowers the Compensation Committee to make fair and reasonable adjustments for corporate actions (bonus, rights, split, merger) without a fresh Special Resolution",
+            "Invalid; bonus issues cannot be adjusted in ESOPs",
+            "Valid only if approved by NCLT"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Bonus, Rights, Split ya Merger jaise corporate actions par ESOP ki quantity aur price adjust karne ke liye Special Resolution nahi chahiye—Compensation Committee khud kar sakti hai [Proviso to Reg. 7(1)]! Special Resolution sirf tab chahiye jab market girne par underwater options ki 'Repricing' karni ho."
+        },
+        {
+          id: "sbeb-q15",
+          tag: "Reg. 3(14) • Trust 6-Month Holding Exception",
+          scenario: "An Employee Welfare Trust acquired 5,00,000 shares of Titan Foods Ltd. from the open market (secondary acquisition) 2 months ago. Today, a third-party Acquirer launches a mandatory Open Offer under SEBI (SAST) Regulations, 2011, and the Trust tenders all 5,00,000 shares in the Open Offer.",
+          question: "Does tendering these shares within 2 months violate the 6-month minimum holding period under Regulation 3(14)?",
+          options: [
+            "Yes, the Trust must hold shares for 6 months under all circumstances",
+            "No, Regulation 3(14) expressly exempts shares tendered in an Open Offer (under SAST), Delisting Offer, Buy-Back, or Scheme of Arrangement from the 6-month holding rule",
+            "Yes, unless SEBI grants a special waiver",
+            "No, because the 6-month rule applies only to ESPS"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Aam taur par Trust market se kharide shares 6 mahine se pehle nahi bech sakta [Reg. 3(14)], lekin agar company par Open Offer, Delisting Offer, Buy-Back ya Scheme of Arrangement aaye, toh Trust 6 mahine se pehle bhi apne shares tender kar sakta hai!"
+        }
+      ];
+
+      /* =========================================================================
+         HELPER & RENDER FUNCTIONS
+         ========================================================================= */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function updateHeaderStats() {
+        const pill = document.getElementById("statsPill");
+        const fill = document.getElementById("headerProgressFill");
+        const label = document.getElementById("headerProgressLabel");
+        const pct = Math.round((state.studied.length / cardsData.length) * 100);
+
+        if (pill) {
+          pill.innerHTML =
+            "<span>" +
+            cardsData.length +
+            ' Cards</span><span>•</span><span class="star-count">★ ' +
+            state.starred.length +
+            ' Starred</span><span>•</span><span class="studied-count">✓ ' +
+            state.studied.length +
+            "/" +
+            cardsData.length +
+            ' Read</span><span>•</span><span>Quiz ' +
+            state.quizScore +
+            "/" +
+            quizData.length +
+            "</span>";
+        }
+        if (fill) {
+          fill.style.width = pct + "%";
+        }
+        if (label) {
+          label.textContent = pct + "% Read";
+        }
+      }
+
+      function getFilteredCards() {
+        const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+
+        return cardsData.filter(function (item) {
+          const matchChapter = activeChapter === "ALL" || item.chapter === activeChapter;
+          const matchStar = activeTab !== "STARRED" || state.starred.indexOf(item.id) !== -1;
+          const corpus = (
+            item.regBadge +
+            " " +
+            item.chapterTag +
+            " " +
+            item.title +
+            " " +
+            item.statutoryText +
+            " " +
+            item.bullets.join(" ") +
+            " " +
+            item.hinglishExample +
+            " " +
+            item.csTrap
+          ).toLowerCase();
+          const matchSearch = !query || corpus.indexOf(query) !== -1;
+          return matchChapter && matchStar && matchSearch;
+        });
+      }
+
+      function toggleStar(id) {
+        const idx = state.starred.indexOf(id);
+        if (idx !== -1) {
+          state.starred.splice(idx, 1);
+        } else {
+          state.starred.push(id);
+        }
+        saveState();
+        render();
+      }
+
+      function clearAllStars() {
+        state.starred = [];
+        saveState();
+        render();
+      }
+
+      function toggleStudied(id) {
+        const idx = state.studied.indexOf(id);
+        if (idx !== -1) {
+          state.studied.splice(idx, 1);
+        } else {
+          state.studied.push(id);
+        }
+        saveState();
+        render();
+      }
+
+      function toggleFlashcardMastered(id) {
+        const idx = state.flashcardMastered.indexOf(id);
+        if (idx !== -1) {
+          state.flashcardMastered.splice(idx, 1);
+        } else {
+          state.flashcardMastered.push(id);
+        }
+        saveState();
+        render();
+      }
+
+      function toggleCollapse(id) {
+        const idx = state.collapsed.indexOf(id);
+        if (idx !== -1) {
+          state.collapsed.splice(idx, 1);
+        } else {
+          state.collapsed.push(id);
+        }
+        saveState();
+        render();
+      }
+
+      function expandAllCards() {
+        state.collapsed = [];
+        saveState();
+        render();
+      }
+
+      function collapseAllCards() {
+        state.collapsed = cardsData.map(function (c) {
+          return c.id;
+        });
+        saveState();
+        render();
+      }
+
+      function answerQuiz(qId, chosenIndex, correctIndex) {
+        if (state.quizAnswers[qId] !== undefined) return;
+        state.quizAnswers[qId] = chosenIndex;
+        if (chosenIndex === correctIndex) {
+          state.quizScore += 1;
+        }
+        saveState();
+        render();
+      }
+
+      function resetQuiz() {
+        state.quizAnswers = {};
+        state.quizScore = 0;
+        saveState();
+        render();
+      }
+
+      function setTab(tabName) {
+        activeTab = tabName;
+        document.querySelectorAll(".tab-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+        });
+        render();
+      }
+
+      function renderCardHtml(item, allowCollapse) {
+        const starred = state.starred.indexOf(item.id) !== -1;
+        const studied = state.studied.indexOf(item.id) !== -1;
+        const isCollapsed = allowCollapse && state.collapsed.indexOf(item.id) !== -1;
+
+        return (
+          '<article class="study-card ' +
+          (starred ? "is-starred " : "") +
+          (studied ? "is-mastered" : "") +
+          '">' +
+          '<div class="card-header">' +
+          "<div>" +
+          '<div class="badge-row">' +
+          '<span class="reg-badge">' +
+          escapeHtml(item.regBadge) +
+          "</span>" +
+          '<span class="chapter-badge">' +
+          escapeHtml(item.chapterTag) +
+          "</span>" +
+          (studied ? '<span class="mastered-badge">✓ Read</span>' : "") +
+          "</div>" +
+          '<h2 class="card-title">' +
+          escapeHtml(item.title) +
+          "</h2>" +
+          "</div>" +
+          '<div class="card-actions">' +
+          '<button type="button" class="master-btn ' +
+          (studied ? "mastered" : "") +
+          '" data-master-id="' +
+          escapeHtml(item.id) +
+          '" title="Mark / Unmark as Read">' +
+          (studied ? "✓" : "○") +
+          "</button>" +
+          '<button type="button" class="star-btn ' +
+          (starred ? "starred" : "") +
+          '" data-star-id="' +
+          escapeHtml(item.id) +
+          '" title="Star / Unstar for Revision">★</button>' +
+          "</div>" +
+          "</div>" +
+          '<p class="statutory-text">' +
+          escapeHtml(item.statutoryText) +
+          "</p>" +
+          (allowCollapse
+            ? '<button type="button" class="toggle-details-btn" data-collapse-id="' +
+              escapeHtml(item.id) +
+              '">' +
+              (isCollapsed ? "▸ Expand Rules, Easy Hinglish Example & Exam Trap" : "▾ Collapse Provisions") +
+              "</button>"
+            : "") +
+          '<div class="collapsible-body ' +
+          (isCollapsed ? "collapsed" : "") +
+          '">' +
+          '<div class="section-label">Statutory Rules, Limits &amp; Sub-Clauses</div>' +
+          '<ul class="detail-list">' +
+          item.bullets
+            .map(function (b) {
+              return "<li>" + b + "</li>";
+            })
+            .join("") +
+          "</ul>" +
+          '<div class="hinglish-box">' +
+          '<div class="hinglish-box-title">💡 Easy Hinglish Example</div>' +
+          escapeHtml(item.hinglishExample) +
+          "</div>" +
+          '<div class="cs-trap-box"><strong>CS Exam &amp; Practical Trap:</strong> ' +
+          escapeHtml(item.csTrap) +
+          "</div>" +
+          "</div>" +
+          "</article>"
+        );
+      }
+
+      function getFlashcardDeck() {
+        const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+        const filtered = flashcardsData.filter(function (fc) {
+          if (!query) return true;
+          return (fc.badge + " " + fc.question + " " + fc.answer).toLowerCase().indexOf(query) !== -1;
+        });
+
+        if (!state.shuffledOrder || !state.shuffledOrder.length) {
+          return filtered;
+        }
+        const map = {};
+        filtered.forEach(function (c) {
+          map[c.id] = c;
+        });
+        const ordered = [];
+        state.shuffledOrder.forEach(function (id) {
+          if (map[id]) {
+            ordered.push(map[id]);
+            delete map[id];
+          }
+        });
+        Object.keys(map).forEach(function (id) {
+          ordered.push(map[id]);
+        });
+        return ordered;
+      }
+
+      function renderSlides() {
+        const deck = getFlashcardDeck();
+        if (!deck.length) {
+          return '<div class="empty-state">No SBEB / Sweat Equity flashcards match your current search filter.</div>';
+        }
+        if (state.slideIndex >= deck.length) {
+          state.slideIndex = 0;
+        }
+        if (state.slideIndex < 0) {
+          state.slideIndex = deck.length - 1;
+        }
+        const current = deck[state.slideIndex];
+        const isMastered = state.flashcardMastered.indexOf(current.id) !== -1;
+        const pct = Math.round(((state.slideIndex + 1) / deck.length) * 100);
+
+        const bodyHtml = state.slideRevealed
+          ? '<div class="hinglish-box" style="margin-top:14px;">' +
+            '<div class="hinglish-box-title">✓ Statutory Answer &amp; Key Rule</div>' +
+            escapeHtml(current.answer) +
+            "</div>"
+          : '<div class="flashcard-recall-mask">' +
+            '<div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">Active Recall Mode: Recall the exact regulation, percentage ceiling, or lock-in period before flipping!</div>' +
+            '<button type="button" class="reveal-btn" id="revealSlideBtn">Flip Card / Reveal Answer</button>' +
+            "</div>";
+
+        return (
+          '<div class="slide-shell">' +
+          "<div>" +
+          '<div class="slide-top-toolbar">' +
+          '<span style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">Active Recall Deck (' +
+          deck.length +
+          ' Cards • <span style="color:var(--green);">' +
+          state.flashcardMastered.length +
+          " Mastered</span>)</span>" +
+          '<div style="display:flex;gap:6px;">' +
+          '<button type="button" class="reset-btn" id="shuffleDeckBtn">⇄ Shuffle Deck</button>' +
+          (state.shuffledOrder
+            ? '<button type="button" class="reset-btn" id="resetOrderBtn">Reset Order</button>'
+            : "") +
+          "</div>" +
+          "</div>" +
+          '<div class="slide-progress-bar"><div class="slide-progress-fill" style="width:' +
+          pct +
+          '%"></div></div>' +
+          '<article class="study-card ' +
+          (isMastered ? "is-mastered" : "") +
+          '" style="margin-bottom:0;">' +
+          '<div class="card-header">' +
+          "<div>" +
+          '<div class="badge-row">' +
+          '<span class="reg-badge">' +
+          escapeHtml(current.badge) +
+          "</span>" +
+          (isMastered ? '<span class="mastered-badge">✓ Mastered</span>' : "") +
+          "</div>" +
+          '<h2 class="card-title" style="font-size:1.05rem;">' +
+          escapeHtml(current.question) +
+          "</h2>" +
+          "</div>" +
+          '<div class="card-actions">' +
+          '<button type="button" class="master-btn ' +
+          (isMastered ? "mastered" : "") +
+          '" data-fc-master-id="' +
+          escapeHtml(current.id) +
+          '" title="Toggle Mastered">' +
+          (isMastered ? "✓ Mastered" : "Mark Mastered") +
+          "</button>" +
+          "</div>" +
+          "</div>" +
+          bodyHtml +
+          "</article>" +
+          "</div>" +
+          '<div class="slide-controls">' +
+          '<button type="button" class="slide-nav-btn" id="prevSlideBtn" ' +
+          (state.slideIndex === 0 ? "disabled" : "") +
+          ">← Previous</button>" +
+          '<div class="slide-counter">Card ' +
+          (state.slideIndex + 1) +
+          " of " +
+          deck.length +
+          "</div>" +
+          '<button type="button" class="slide-nav-btn primary" id="nextSlideBtn" ' +
+          (state.slideIndex === deck.length - 1 ? "disabled" : "") +
+          ">Next →</button>" +
+          "</div>" +
+          "</div>"
+        );
+      }
+
+      function renderMatrix() {
+        const m1Rows = fiveSchemesMatrix
+          .map(function (r) {
+            return (
+              "<tr><td><strong>" +
+              escapeHtml(r.feature) +
+              "</strong></td><td>" +
+              escapeHtml(r.esos) +
+              "</td><td>" +
+              escapeHtml(r.esps) +
+              "</td><td>" +
+              escapeHtml(r.sar) +
+              "</td><td>" +
+              escapeHtml(r.gebsRbs) +
+              "</td></tr>"
+            );
+          })
+          .join("");
+
+        const m2Rows = secondaryCapsMatrix
+          .map(function (r) {
+            return (
+              "<tr><td><strong>" +
+              escapeHtml(r.limitType) +
+              "</strong></td><td><strong>" +
+              escapeHtml(r.statutoryCeiling) +
+              "</strong></td><td>" +
+              escapeHtml(r.referenceBase) +
+              "</td></tr>"
+            );
+          })
+          .join("");
+
+        const m3Rows = sweatEquityMatrix
+          .map(function (r) {
+            return (
+              "<tr><td><strong>" +
+              escapeHtml(r.parameter) +
+              "</strong></td><td><strong>" +
+              escapeHtml(r.listedCompanyRule) +
+              "</strong></td><td>" +
+              escapeHtml(r.specialNotes) +
+              "</td></tr>"
+            );
+          })
+          .join("");
+
+        const m4Rows = approvalsTimelinesMatrix
+          .map(function (r) {
+            return (
+              "<tr><td><strong>" +
+              escapeHtml(r.event) +
+              "</strong></td><td><strong>" +
+              escapeHtml(r.ruleOrTimeline) +
+              "</strong></td><td>" +
+              escapeHtml(r.mandatoryConditions) +
+              "</td></tr>"
+            );
+          })
+          .join("");
+
+        return (
+          '<div class="matrix-section-title">1. Master Comparison of Five Employee Benefit Schemes (ESOS vs. ESPS vs. SAR vs. GEBS &amp; RBS)</div>' +
+          '<div class="table-container"><table>' +
+          "<thead><tr><th>Feature / Parameter</th><th>ESOS [Part A]</th><th>ESPS [Part B]</th><th>SAR [Part C]</th><th>GEBS [Part D] &amp; RBS [Part E]</th></tr></thead>" +
+          "<tbody>" +
+          m1Rows +
+          "</tbody></table></div>" +
+          '<div class="matrix-section-title">2. Secondary Acquisition Ceilings, Trust Holding Period &amp; Scheme Asset Caps</div>' +
+          '<div class="table-container"><table>' +
+          "<thead><tr><th>Cap / Governance Rule</th><th>Statutory Ceiling / Period</th><th>Reference Base &amp; Exceptions</th></tr></thead>" +
+          "<tbody>" +
+          m2Rows +
+          "</tbody></table></div>" +
+          '<div class="matrix-section-title">3. Sweat Equity Shares by Listed Companies [Chapter IV: Reg. 30–41]</div>' +
+          '<div class="table-container"><table>' +
+          "<thead><tr><th>Parameter</th><th>Listed Company Requirement</th><th>Special Carve-Outs &amp; Compliance Notes</th></tr></thead>" +
+          "<tbody>" +
+          m3Rows +
+          "</tbody></table></div>" +
+          '<div class="matrix-section-title">4. Mandatory Approvals, Lock-In Rules, Certificates &amp; Statutory Timelines</div>' +
+          '<div class="table-container"><table>' +
+          "<thead><tr><th>Compliance Event / Regulation</th><th>Statutory Timeline / Rule</th><th>Mandatory Conditions &amp; Exceptions</th></tr></thead>" +
+          "<tbody>" +
+          m4Rows +
+          "</tbody></table></div>"
+        );
+      }
+
+      function renderQuiz() {
+        const answeredCount = Object.keys(state.quizAnswers).length;
+        const headerHtml =
+          '<div class="quiz-banner">' +
+          "<div><strong>CS Professional SBEB &amp; Sweat Equity Scenario Quiz:</strong> " +
+          state.quizScore +
+          " / " +
+          quizData.length +
+          " Correct (" +
+          answeredCount +
+          " of " +
+          quizData.length +
+          " attempted)</div>" +
+          '<button type="button" class="reset-btn danger" id="resetQuizBtn">Reset Quiz Progress</button>' +
+          "</div>";
+
+        const cardsHtml = quizData
+          .map(function (q, idx) {
+            const chosen = state.quizAnswers[q.id];
+            const optionsHtml = q.options
+              .map(function (opt, optIdx) {
+                let cls = "option-btn";
+                if (chosen !== undefined) {
+                  if (optIdx === q.correct) cls += " correct";
+                  else if (optIdx === chosen) cls += " wrong";
+                }
+                return (
+                  '<button type="button" class="' +
+                  cls +
+                  '" data-qid="' +
+                  escapeHtml(q.id) +
+                  '" data-opt="' +
+                  optIdx +
+                  '" data-ans="' +
+                  q.correct +
+                  '" ' +
+                  (chosen !== undefined ? "disabled" : "") +
+                  ">" +
+                  String.fromCharCode(65 + optIdx) +
+                  ". " +
+                  escapeHtml(opt) +
+                  "</button>"
+                );
+              })
+              .join("");
+
+            return (
+              '<article class="study-card">' +
+              '<div class="badge-row"><span class="reg-badge">Caselet ' +
+              (idx + 1) +
+              " of " +
+              quizData.length +
+              '</span><span class="chapter-badge">' +
+              escapeHtml(q.tag) +
+              "</span></div>" +
+              '<div class="scenario-box"><strong>Facts / Scenario:</strong> ' +
+              escapeHtml(q.scenario) +
+              "</div>" +
+              '<div class="quiz-question">' +
+              escapeHtml(q.question) +
+              "</div>" +
+              optionsHtml +
+              (chosen !== undefined
+                ? '<div class="explanation-box">' + escapeHtml(q.explanation) + "</div>"
+                : "") +
+              "</article>"
+            );
+          })
+          .join("");
+
+        return headerHtml + cardsHtml;
+      }
+
+      function render() {
+        const main = document.getElementById("appMain");
+        if (!main) return;
+
+        if (activeTab === "MATRIX") {
+          main.innerHTML = renderMatrix();
+          return;
+        }
+
+        if (activeTab === "QUIZ") {
+          main.innerHTML = renderQuiz();
+          const resetBtn = document.getElementById("resetQuizBtn");
+          if (resetBtn) {
+            resetBtn.addEventListener("click", resetQuiz);
+          }
+          main.querySelectorAll(".option-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              const qId = btn.getAttribute("data-qid");
+              const opt = parseInt(btn.getAttribute("data-opt"), 10);
+              const ans = parseInt(btn.getAttribute("data-ans"), 10);
+              answerQuiz(qId, opt, ans);
+            });
+          });
+          return;
+        }
+
+        if (activeTab === "SLIDES") {
+          main.innerHTML = renderSlides();
+          const revealBtn = document.getElementById("revealSlideBtn");
+          const prevBtn = document.getElementById("prevSlideBtn");
+          const nextBtn = document.getElementById("nextSlideBtn");
+          const shuffleBtn = document.getElementById("shuffleDeckBtn");
+          const resetOrderBtn = document.getElementById("resetOrderBtn");
+
+          if (revealBtn) {
+            revealBtn.addEventListener("click", function () {
+              state.slideRevealed = true;
+              saveState();
+              render();
+            });
+          }
+          if (prevBtn) {
+            prevBtn.addEventListener("click", function () {
+              if (state.slideIndex > 0) {
+                state.slideIndex -= 1;
+                state.slideRevealed = false;
+                saveState();
+                render();
+              }
+            });
+          }
+          if (nextBtn) {
+            nextBtn.addEventListener("click", function () {
+              const deck = getFlashcardDeck();
+              if (state.slideIndex < deck.length - 1) {
+                state.slideIndex += 1;
+                state.slideRevealed = false;
+                saveState();
+                render();
+              }
+            });
+          }
+          if (shuffleBtn) {
+            shuffleBtn.addEventListener("click", function () {
+              const ids = flashcardsData.map(function (c) {
+                return c.id;
+              });
+              for (let i = ids.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = ids[i];
+                ids[i] = ids[j];
+                ids[j] = tmp;
+              }
+              state.shuffledOrder = ids;
+              state.slideIndex = 0;
+              state.slideRevealed = false;
+              saveState();
+              render();
+            });
+          }
+          if (resetOrderBtn) {
+            resetOrderBtn.addEventListener("click", function () {
+              state.shuffledOrder = null;
+              state.slideIndex = 0;
+              state.slideRevealed = false;
+              saveState();
+              render();
+            });
+          }
+          main.querySelectorAll("[data-fc-master-id]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              const id = btn.getAttribute("data-fc-master-id");
+              if (id) toggleFlashcardMastered(id);
+            });
+          });
+          return;
+        }
+
+        const filtered = getFilteredCards();
+
+        if (!filtered.length) {
+          main.innerHTML =
+            '<div class="empty-state">' +
+            (activeTab === "STARRED"
+              ? "No starred SBEB / Sweat Equity cards yet. Tap ★ on any regulation card to bookmark it for quick revision."
+              : "No matching SBEB / Sweat Equity regulations or Hinglish examples found for your search/chapter filter.") +
+            "</div>";
+          return;
+        }
+
+        const barHtml =
+          activeTab === "STARRED"
+            ? '<div class="result-bar"><span>★ ' +
+              filtered.length +
+              ' Starred SBEB &amp; Sweat Equity Cards</span><div class="toolbar-actions"><button type="button" class="reset-btn" id="expandAllBtn">Expand All</button><button type="button" class="reset-btn" id="collapseAllBtn">Collapse All</button><button type="button" class="reset-btn danger" id="clearStarsBtn">Clear All Stars</button></div></div>'
+            : '<div class="result-bar"><span>Showing ' +
+              filtered.length +
+              " of " +
+              cardsData.length +
+              ' Deep SBEB &amp; Sweat Equity Cards (with Easy Hinglish Examples)</span><div class="toolbar-actions"><button type="button" class="reset-btn" id="expandAllBtn">Expand All</button><button type="button" class="reset-btn" id="collapseAllBtn">Collapse All</button></div></div>';
+
+        main.innerHTML =
+          barHtml +
+          filtered
+            .map(function (item) {
+              return renderCardHtml(item, true);
+            })
+            .join("");
+
+        const clearStarsBtn = document.getElementById("clearStarsBtn");
+        const expandAllBtn = document.getElementById("expandAllBtn");
+        const collapseAllBtn = document.getElementById("collapseAllBtn");
+
+        if (clearStarsBtn) {
+          clearStarsBtn.addEventListener("click", clearAllStars);
+        }
+        if (expandAllBtn) {
+          expandAllBtn.addEventListener("click", expandAllCards);
+        }
+        if (collapseAllBtn) {
+          collapseAllBtn.addEventListener("click", collapseAllCards);
+        }
+
+        main.querySelectorAll(".star-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-star-id");
+            if (id) toggleStar(id);
+          });
+        });
+
+        main.querySelectorAll(".master-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-master-id");
+            if (id) toggleStudied(id);
+          });
+        });
+
+        main.querySelectorAll(".toggle-details-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-collapse-id");
+            if (id) toggleCollapse(id);
+          });
+        });
+      }
+
+      /* =========================================================================
+         EVENT LISTENERS & INITIALIZATION
+         ========================================================================= */
+      document.getElementById("searchInput").addEventListener("input", function () {
+        state.slideIndex = 0;
+        state.slideRevealed = false;
+        render();
+      });
+
+      document.getElementById("chapterSelect").addEventListener("change", function (e) {
+        activeChapter = e.target.value;
+        state.slideIndex = 0;
+        state.slideRevealed = false;
+        render();
+      });
+
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (activeTab !== "SLIDES") return;
+        const deck = getFlashcardDeck();
+        if (!deck.length) return;
+        if (e.key === "ArrowRight" && state.slideIndex < deck.length - 1) {
+          state.slideIndex += 1;
+          state.slideRevealed = false;
+          saveState();
+          render();
+        } else if (e.key === "ArrowLeft" && state.slideIndex > 0) {
+          state.slideIndex -= 1;
+          state.slideRevealed = false;
+          saveState();
+          render();
+        }
+      });
+
+      updateHeaderStats();
+      render();
+    })();
+  </script>
+</body>
+</html>
